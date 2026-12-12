@@ -38,16 +38,16 @@ export class AlienManager {
       for (let c = 0; c < cols; c++) {
         let type = 'squid';
         let points = 10;
-        let color = '#00f5d4'; // Cyan
+        let color = '#a9d3b8'; // Cyan
 
         if (r === 0) {
           type = 'commander';
           points = 30;
-          color = '#ff334b'; // Red
+          color = '#d9482b'; // Red
         } else if (r === 1 || r === 2) {
           type = 'crab';
           points = 20;
-          color = '#fda415'; // Yellow / Amber
+          color = '#f0a81c'; // Yellow / Amber
         }
 
         this.aliens.push({
@@ -161,7 +161,7 @@ export class AlienManager {
         ctx.fillRect(-10, -6, 20, 4);
         ctx.fillRect(-12, -2, 24, 6);
         ctx.fillRect(-6, 4, 12, 4);
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#efeae0';
         ctx.fillRect(-4, -1, 3, 3);
         ctx.fillRect(2, -1, 3, 3);
       } else if (a.type === 'crab') {
@@ -175,7 +175,7 @@ export class AlienManager {
           ctx.fillRect(-8, 6, 4, 5);
           ctx.fillRect(4, 6, 4, 5);
         }
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#efeae0';
         ctx.fillRect(-5, -2, 3, 3);
         ctx.fillRect(2, -2, 3, 3);
       } else {
@@ -189,7 +189,7 @@ export class AlienManager {
           ctx.fillRect(-5, 6, 3, 4);
           ctx.fillRect(2, 6, 3, 4);
         }
-        ctx.fillStyle = '#ffffff';
+        ctx.fillStyle = '#efeae0';
         ctx.fillRect(-3, -2, 2, 2);
         ctx.fillRect(1, -2, 2, 2);
       }
@@ -201,11 +201,11 @@ export class AlienManager {
     if (this.ufo) {
       ctx.save();
       ctx.translate(this.ufo.x, this.ufo.y);
-      ctx.fillStyle = '#ff2a44';
+      ctx.fillStyle = '#d9482b';
       ctx.fillRect(-16, -2, 32, 6);
       ctx.fillRect(-10, -6, 20, 4);
       ctx.fillRect(-6, 4, 12, 3);
-      ctx.fillStyle = '#fee440';
+      ctx.fillStyle = '#f5d27a';
       ctx.fillRect(-12, 0, 4, 2);
       ctx.fillRect(0, 0, 4, 2);
       ctx.fillRect(8, 0, 4, 2);
@@ -214,9 +214,9 @@ export class AlienManager {
 
     // Draw Alien Lasers
     ctx.save();
-    ctx.fillStyle = '#ff334b';
-    ctx.shadowColor = '#ff334b';
-    ctx.shadowBlur = 6;
+    ctx.fillStyle = '#d9482b';
+    ctx.shadowColor = '#d9482b';
+    ctx.shadowBlur = 0;
     for (const l of this.alienLasers) {
       ctx.fillRect(l.x - l.width / 2, l.y, l.width, l.height);
     }

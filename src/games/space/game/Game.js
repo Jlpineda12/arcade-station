@@ -261,7 +261,7 @@ export class Game {
         ) {
           absorbed = true;
           this.score += u.points;
-          this.particles.explode(u.x, u.y, '#fee440', 24, 6);
+          this.particles.explode(u.x, u.y, '#f5d27a', 24, 6);
           this.sfx.powerup();
           this.aliens.ufo = null;
         }
@@ -306,7 +306,7 @@ export class Game {
     this.lives--;
     this.sfx.playerExplode();
     this.triggerScreenShake(12);
-    this.particles.explode(this.player.x, this.player.y, '#00f5d4', 22, 5);
+    this.particles.explode(this.player.x, this.player.y, '#a9d3b8', 22, 5);
 
     if (this.lives > 0) {
       this.player.reset();
@@ -379,20 +379,20 @@ export class Game {
   renderControls() {
     const { ctx, width } = this;
     drawThemedBackdrop(ctx, 'space', this.canvas.width, this.canvas.height);
-    ctx.fillStyle = 'rgba(8, 3, 14, 0.55)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.55)';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
     ctx.textAlign = 'center';
     const cx = width / 2;
 
     ctx.font = '18px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
-    ctx.fillText('★ HOW TO PLAY ★', cx, 55);
+    ctx.fillStyle = '#f0a81c';
+    ctx.fillText('HOW TO PLAY', cx, 55);
 
     // Box
-    ctx.fillStyle = 'rgba(25, 12, 30, 0.75)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.75)';
     ctx.fillRect(40, 75, width - 80, 265);
-    ctx.strokeStyle = '#fda415';
+    ctx.strokeStyle = '#f0a81c';
     ctx.lineWidth = 2;
     ctx.strokeRect(40, 75, width - 80, 265);
 
@@ -409,18 +409,18 @@ export class Game {
     let y = 115;
     lines.forEach(item => {
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillText(item.k, 65, y);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#fff5ea';
+      ctx.fillStyle = '#efeae0';
       ctx.fillText(item.d, width - 65, y);
       y += 34;
     });
 
     ctx.textAlign = 'center';
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [ENTER] OR [ESC] TO RETURN', cx, 375);
 
     ctx.restore();
@@ -432,13 +432,13 @@ export class Game {
 
     // Top-Left: SCORE & WAVE
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('SCORE', 34, 40);
 
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText(this.score.toString().padStart(6, '0'), 34, 62);
 
-    ctx.fillStyle = '#00f5d4';
+    ctx.fillStyle = '#a9d3b8';
     ctx.fillText(`WAVE ${this.aliens.wave}`, 34, 82);
 
     // Top-Right: Remaining Lives
@@ -450,16 +450,16 @@ export class Game {
   renderPauseOverlay() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(30, 14, 38, 0.8)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.8)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '24px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText('PAUSED', this.width / 2, this.height / 2);
 
     ctx.font = '11px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [P] OR [ESC] TO RESUME', this.width / 2, this.height / 2 + 36);
     ctx.restore();
   }
@@ -467,24 +467,24 @@ export class Game {
   renderGameOver() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(30, 14, 38, 0.88)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.88)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '26px "Press Start 2P", monospace';
-    ctx.fillStyle = '#ff334b';
+    ctx.fillStyle = '#d9482b';
     ctx.fillText('GAME OVER', this.width / 2, 170);
 
     ctx.font = '13px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText(`SCORE: ${this.score}`, this.width / 2, 220);
 
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText(`BEST: ${this.highScore}`, this.width / 2, 250);
 
     const blink = Math.floor(Date.now() / 400) % 2 === 0;
     if (blink) {
-      ctx.fillStyle = '#fff5ea';
+      ctx.fillStyle = '#efeae0';
       ctx.fillText('PRESS [ENTER] TO RETRY', this.width / 2, 315);
     }
     ctx.restore();
@@ -509,7 +509,7 @@ export class Game {
       for (let r = 0; r < rows.length; r++) {
         for (let c = 0; c < rows[r].length; c++) {
           if (rows[r][c] === 1) {
-            ctx.fillStyle = !isFilled ? '#482c52' : (r < 3 ? '#fda415' : '#fc7814');
+            ctx.fillStyle = !isFilled ? '#3a362e' : (r < 3 ? '#f0a81c' : '#d9482b');
             ctx.fillRect(hx + (c * px), startY + (r * px), px, px);
           }
         }
@@ -521,14 +521,14 @@ export class Game {
   drawGlassReflections() {
     const { ctx } = this;
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.08)';
     ctx.lineWidth = 16;
     ctx.beginPath();
     ctx.moveTo(35, 140);
     ctx.quadraticCurveTo(38, 60, 120, 36);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.05)';
     ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.moveTo(this.width - 35, 150);

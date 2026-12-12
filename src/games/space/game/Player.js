@@ -96,10 +96,10 @@ export class Player {
 
     // Shield Bubble
     if (this.hasShield) {
-      ctx.strokeStyle = '#00f5d4';
+      ctx.strokeStyle = '#a9d3b8';
       ctx.lineWidth = 2;
-      ctx.shadowColor = '#00f5d4';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#a9d3b8';
+      ctx.shadowBlur = 0;
       ctx.beginPath();
       ctx.arc(0, 0, 24, 0, Math.PI * 2);
       ctx.stroke();
@@ -107,30 +107,30 @@ export class Player {
     }
 
     // Pixel Starfighter Body (Cyan / White / Orange)
-    ctx.fillStyle = '#00f5d4'; // Cyan Wings
+    ctx.fillStyle = '#a9d3b8'; // Cyan Wings
     ctx.fillRect(-16, 2, 32, 6);
     ctx.fillRect(-12, -4, 24, 6);
 
-    ctx.fillStyle = '#ffffff'; // White Fuselage
+    ctx.fillStyle = '#efeae0'; // White Fuselage
     ctx.fillRect(-6, -10, 12, 18);
     ctx.fillRect(-3, -14, 6, 4);
 
-    ctx.fillStyle = '#fda415'; // Amber Thrusters
+    ctx.fillStyle = '#f0a81c'; // Amber Thrusters
     ctx.fillRect(-14, 8, 4, 3);
     ctx.fillRect(10, 8, 4, 3);
 
     // Engine Flame
     const flameH = (Math.floor(Date.now() / 80) % 2 === 0) ? 6 : 9;
-    ctx.fillStyle = '#ff334b';
+    ctx.fillStyle = '#d9482b';
     ctx.fillRect(-4, 8, 8, flameH);
 
     ctx.restore();
 
     // Draw Lasers
     ctx.save();
-    ctx.fillStyle = '#00f5d4';
-    ctx.shadowColor = '#00f5d4';
-    ctx.shadowBlur = 8;
+    ctx.fillStyle = '#a9d3b8';
+    ctx.shadowColor = '#a9d3b8';
+    ctx.shadowBlur = 0;
     for (const l of this.lasers) {
       ctx.fillRect(l.x - l.width / 2, l.y, l.width, l.height);
     }

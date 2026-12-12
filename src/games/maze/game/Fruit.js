@@ -1,9 +1,9 @@
 // Bonus Arcade Fruit Items
 
 export const FRUIT_TYPES = [
-  { name: 'CHERRY', points: 100, color: '#ff334b', stem: '#2ec4b6' },
-  { name: 'STRAWBERRY', points: 300, color: '#ff758f', stem: '#00f5d4' },
-  { name: 'ORANGE', points: 500, color: '#fda415', stem: '#2ec4b6' }
+  { name: 'CHERRY', points: 100, color: '#d9482b', stem: '#5dac81' },
+  { name: 'STRAWBERRY', points: 300, color: '#dc8ea8', stem: '#a9d3b8' },
+  { name: 'ORANGE', points: 500, color: '#f0a81c', stem: '#5dac81' }
 ];
 
 export class Fruit {
@@ -66,7 +66,7 @@ export class Fruit {
     ctx.fill();
 
     // Highlight glint
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.beginPath();
     ctx.arc(px - 2, py - 2, 1.8, 0, Math.PI * 2);
     ctx.fill();

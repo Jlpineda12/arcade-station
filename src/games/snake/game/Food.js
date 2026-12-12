@@ -99,11 +99,11 @@ export class FoodManager {
       const pulse = Math.sin(Date.now() * 0.008) * 1.2;
 
       // Glow aura
-      ctx.shadowColor = '#ff334b';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#d9482b';
+      ctx.shadowBlur = 0;
 
       // Red Apple Body
-      ctx.fillStyle = '#ff2a44';
+      ctx.fillStyle = '#d9482b';
       ctx.fillRect(
         ax + 2 - pulse / 2,
         ay + 3 - pulse / 2,
@@ -113,11 +113,11 @@ export class FoodManager {
 
       // Top Highlight
       ctx.shadowBlur = 0;
-      ctx.fillStyle = '#ff7888';
+      ctx.fillStyle = '#e8826a';
       ctx.fillRect(ax + 4, ay + 5, 4, 4);
 
       // Green Leaf on top
-      ctx.fillStyle = '#39e75f';
+      ctx.fillStyle = '#5dac81';
       ctx.fillRect(ax + Math.floor(cellSize / 2) - 1, ay + 1, 3, 2);
       ctx.fillRect(ax + Math.floor(cellSize / 2) + 2, ay, 2, 2);
 
@@ -133,11 +133,11 @@ export class FoodManager {
       ctx.save();
       const goldPulse = Math.sin(Date.now() * 0.012) * 2;
 
-      ctx.shadowColor = '#fda415';
-      ctx.shadowBlur = 14;
+      ctx.shadowColor = '#f0a81c';
+      ctx.shadowBlur = 0;
 
       // Golden fruit body
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillRect(
         gx + 2 - goldPulse / 2,
         gy + 2 - goldPulse / 2,
@@ -146,14 +146,14 @@ export class FoodManager {
       );
 
       // Bright shine
-      ctx.fillStyle = '#fff5ea';
+      ctx.fillStyle = '#efeae0';
       ctx.fillRect(gx + 4, gy + 4, 4, 4);
 
       // Countdown timer bar directly underneath
       ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+      ctx.fillStyle = 'rgba(239, 234, 224, 0.3)';
       ctx.fillRect(gx + 2, gy + cellSize, cellSize - 4, 2);
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillRect(gx + 2, gy + cellSize, (cellSize - 4) * progress, 2);
 
       ctx.restore();

@@ -107,39 +107,39 @@ export class Paddle {
     ctx.save();
 
     // Main Chassis
-    ctx.fillStyle = '#2b1b36';
+    ctx.fillStyle = '#24211c';
     ctx.fillRect(px, py, this.width, this.height);
 
     // Beveled Border
-    ctx.fillStyle = this.hasLasers ? '#ff334b' : (this.isWide ? '#00f5d4' : '#fda415');
+    ctx.fillStyle = this.hasLasers ? '#d9482b' : (this.isWide ? '#a9d3b8' : '#f0a81c');
     ctx.fillRect(px + 2, py + 2, this.width - 4, this.height - 4);
 
     // Core Highlight
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillRect(px + 8, py + 4, this.width - 16, 3);
 
     // Side Caps
-    ctx.fillStyle = '#1c0f24';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(px, py, 4, this.height);
     ctx.fillRect(px + this.width - 4, py, 4, this.height);
 
     // Laser Cannons Attachment (if active)
     if (this.hasLasers) {
-      ctx.fillStyle = '#ff334b';
+      ctx.fillStyle = '#d9482b';
       ctx.fillRect(px - 2, py - 6, 5, 8);
       ctx.fillRect(px + this.width - 3, py - 6, 5, 8);
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillRect(px, py - 6, 1, 2);
       ctx.fillRect(px + this.width - 1, py - 6, 1, 2);
     }
 
     // Draw active lasers
-    ctx.fillStyle = '#ff334b';
+    ctx.fillStyle = '#d9482b';
     for (const l of this.lasers) {
       ctx.fillRect(l.x - l.width / 2, l.y, l.width, l.height);
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillRect(l.x - 1, l.y + 2, 2, l.height - 4);
-      ctx.fillStyle = '#ff334b';
+      ctx.fillStyle = '#d9482b';
     }
 
     ctx.restore();

@@ -138,20 +138,20 @@ export class Ball {
     for (let i = 0; i < this.trail.length; i++) {
       const t = this.trail[i];
       const alpha = (i + 1) / (this.trail.length * 3);
-      ctx.fillStyle = `rgba(253, 164, 21, ${alpha})`;
+      ctx.fillStyle = `rgba(240, 168, 28, ${alpha})`;
       ctx.beginPath();
       ctx.arc(t.x, t.y, this.radius * 0.75, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Ball outer ring
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius + 1, 0, Math.PI * 2);
     ctx.fill();
 
     // Ball inner core
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.beginPath();
     ctx.arc(this.x - 1, this.y - 1, this.radius - 1.5, 0, Math.PI * 2);
     ctx.fill();

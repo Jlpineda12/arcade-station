@@ -108,7 +108,7 @@ export class Pacman {
     ctx.translate(this.x, this.y);
     ctx.rotate(this.dir.angle);
 
-    ctx.fillStyle = '#fda415'; // Amber Pacman matching cabinet palette
+    ctx.fillStyle = '#f0a81c'; // Amber Pacman matching cabinet palette
     ctx.beginPath();
     ctx.arc(0, 0, this.radius, this.mouthAngle * Math.PI, (2 - this.mouthAngle) * Math.PI);
     ctx.lineTo(0, 0);
@@ -116,7 +116,7 @@ export class Pacman {
     ctx.fill();
 
     // Eye highlight
-    ctx.fillStyle = '#1c0a22';
+    ctx.fillStyle = '#141310';
     ctx.beginPath();
     ctx.arc(1, -this.radius / 2, 1.5, 0, Math.PI * 2);
     ctx.fill();

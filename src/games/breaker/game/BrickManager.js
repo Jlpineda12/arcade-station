@@ -30,16 +30,16 @@ export class BrickManager {
         for (let c = 0; c < cols; c++) {
           let hp = 1;
           let points = 10;
-          let color = '#fed136'; // Amber / Yellow
+          let color = '#f0a81c'; // Amber / Yellow
 
           if (r === 0) {
-            hp = 3; points = 50; color = '#fda415'; // Gold
+            hp = 3; points = 50; color = '#f0a81c'; // Gold
           } else if (r === 1) {
-            hp = 2; points = 30; color = '#ff334b'; // Ruby Red
+            hp = 2; points = 30; color = '#d9482b'; // Ruby Red
           } else if (r === 2) {
-            hp = 1; points = 20; color = '#ff758f'; // Pink
+            hp = 1; points = 20; color = '#dc8ea8'; // Pink
           } else if (r === 3) {
-            hp = 1; points = 15; color = '#00f5d4'; // Cyan
+            hp = 1; points = 15; color = '#a9d3b8'; // Cyan
           }
 
           this.bricks.push({
@@ -74,14 +74,14 @@ export class BrickManager {
 
           let hp = 1;
           let points = 15;
-          let color = '#00f5d4';
+          let color = '#a9d3b8';
           let isSilver = false;
 
-          if (ch === 'G') { hp = 3; points = 50; color = '#fda415'; }
-          else if (ch === 'R') { hp = 2; points = 30; color = '#ff334b'; }
-          else if (ch === 'C') { hp = 1; points = 20; color = '#00f5d4'; }
-          else if (ch === 'A') { hp = 1; points = 10; color = '#fed136'; }
-          else if (ch === 'S') { hp = 999; points = 0; color = '#a09cb0'; isSilver = true; }
+          if (ch === 'G') { hp = 3; points = 50; color = '#f0a81c'; }
+          else if (ch === 'R') { hp = 2; points = 30; color = '#d9482b'; }
+          else if (ch === 'C') { hp = 1; points = 20; color = '#a9d3b8'; }
+          else if (ch === 'A') { hp = 1; points = 10; color = '#f0a81c'; }
+          else if (ch === 'S') { hp = 999; points = 0; color = '#9cbfe0'; isSilver = true; }
 
           this.bricks.push({
             x: startX + c * (brickW + gapX),
@@ -105,15 +105,15 @@ export class BrickManager {
           const isCenter = (c === 4 || c === 5);
           let hp = 2;
           let points = 30;
-          let color = '#ff334b';
+          let color = '#d9482b';
           let isSilver = false;
 
           if (isEdge && r < 4) {
-            hp = 999; points = 0; color = '#a09cb0'; isSilver = true;
+            hp = 999; points = 0; color = '#9cbfe0'; isSilver = true;
           } else if (isCenter && r === 0) {
-            hp = 3; points = 50; color = '#fda415';
+            hp = 3; points = 50; color = '#f0a81c';
           } else if (r % 2 === 0) {
-            hp = 1; points = 15; color = '#00f5d4';
+            hp = 1; points = 15; color = '#a9d3b8';
           }
 
           this.bricks.push({
@@ -220,29 +220,29 @@ export class BrickManager {
       // Shading based on current HP ratio
       let color = b.baseColor;
       if (b.isSilver) {
-        color = '#a09cb0';
+        color = '#9cbfe0';
       } else if (b.maxHp === 3 && b.hp === 2) {
-        color = '#d6870a';
+        color = '#f0a81c';
       } else if (b.maxHp === 3 && b.hp === 1) {
-        color = '#9e6205';
+        color = '#9c6b12';
       } else if (b.maxHp === 2 && b.hp === 1) {
-        color = '#b5172b';
+        color = '#c9381f';
       }
 
       // Brick Shadow / Bevel
-      ctx.fillStyle = '#180c1f';
+      ctx.fillStyle = '#141310';
       ctx.fillRect(px, py, b.width, b.height);
 
       ctx.fillStyle = color;
       ctx.fillRect(px + 1, py + 1, b.width - 2, b.height - 2);
 
       // Highlight Bar
-      ctx.fillStyle = b.isSilver ? '#e4e2eb' : 'rgba(255, 255, 255, 0.4)';
+      ctx.fillStyle = b.isSilver ? '#efeae0' : 'rgba(239, 234, 224, 0.4)';
       ctx.fillRect(px + 2, py + 2, b.width - 4, 2);
 
       // Silver Brick Cross Pattern
       if (b.isSilver) {
-        ctx.fillStyle = '#6e6a7c';
+        ctx.fillStyle = '#57524a';
         ctx.fillRect(px + b.width / 2 - 1, py + 2, 2, b.height - 4);
       }
     }

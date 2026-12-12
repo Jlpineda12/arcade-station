@@ -1,18 +1,18 @@
 <div align="center">
 
-<a href="https://jlpineda12.github.io/arcade-station/"><img src="docs/screenshots/hub.gif" alt="Arcade Station — selector de cartuchos animado" width="600"></a>
+<a href="https://jlpineda12.github.io/arcade-station/"><img src="docs/screenshots/hub.gif" alt="Arcade Station: menú de juegos y pantalla de inicio" width="600"></a>
 
-# 🕹️ ARCADE STATION · 1984
+# Arcade Station · アーケード駅
 
-**5 juegos retro en una sola pantalla CRT. Música chiptune generada en tiempo real. Cero dependencias.**
+**Cinco juegos de arcade en una estación de estilo japonés: papel, tinta y un sello rojo. Música chiptune generada en tiempo real. Cero dependencias.**
 
-[![Jugar ahora](https://img.shields.io/badge/▶%20JUGAR%20AHORA-00f5d4?style=for-the-badge&labelColor=0d0221)](https://jlpineda12.github.io/arcade-station/)
+[![Jugar ahora](https://img.shields.io/badge/▶%20JUGAR%20AHORA-c9381f?style=for-the-badge&labelColor=1b1915)](https://jlpineda12.github.io/arcade-station/)
 
 [![Test & Deploy](https://github.com/Jlpineda12/arcade-station/actions/workflows/deploy.yml/badge.svg)](https://github.com/Jlpineda12/arcade-station/actions/workflows/deploy.yml)
-![Tests](https://img.shields.io/badge/tests-24%20passing-39ff14?style=flat-square&labelColor=0d0221)
-![Dependencias](https://img.shields.io/badge/dependencias-0-00f5d4?style=flat-square&labelColor=0d0221)
-![Audio](https://img.shields.io/badge/audio-Web%20Audio%20API-ff2e88?style=flat-square&labelColor=0d0221)
-![License](https://img.shields.io/badge/license-MIT-fda415?style=flat-square&labelColor=0d0221)
+![Tests](https://img.shields.io/badge/tests-24%20passing-5dac81?style=flat-square&labelColor=1b1915)
+![Dependencias](https://img.shields.io/badge/dependencias-0-efeae0?style=flat-square&labelColor=1b1915)
+![Audio](https://img.shields.io/badge/audio-Web%20Audio%20API-4f86c6?style=flat-square&labelColor=1b1915)
+![License](https://img.shields.io/badge/license-MIT-f0a81c?style=flat-square&labelColor=1b1915)
 
 </div>
 
@@ -21,7 +21,7 @@
 ## 📺 Así se ve
 
 <div align="center">
-<img src="docs/screenshots/page.png" alt="Página completa: pantalla CRT sobre escenario synthwave" width="820">
+<img src="docs/screenshots/page.png" alt="Página completa: la pantalla de juego sobre papel, con el kanji del juego y la lista de cartuchos" width="820">
 </div>
 
 | Guía de controles por juego | En el celular |
@@ -30,11 +30,12 @@
 
 **Lo que verás al entrar**
 
-1. **Arranque tipo BIOS**: una terminal verde chequea CPU, GPU y audio y ejecuta `npm run arcade-station` (se salta con cualquier tecla).
-2. **Encendido CRT**: la pantalla se enciende como un televisor de tubo; al cambiar de juego se apaga y vuelve a encender.
-3. **Escenario synthwave**: sol con franjas, estrellas titilando y una cuadrícula de neón que avanza hacia ti.
-4. **Selector de cartuchos**: cada juego es una ficha con **vista previa animada en vivo** de su jugabilidad.
-5. **Barra de estado estilo 90s**: prompt de terminal que se escribe solo, FPS, reloj, contador de visitas y botones 88×31.
+1. **Sello de entrada**: un hanko rojo con el kanji 駅 (estación) se estampa sobre el papel y presenta los cinco juegos (se salta con cualquier tecla).
+2. **Un kanji por juego**: 蛇 Snake, 拳 Combat, 宙 Space, 砕 Breaker y 迷 Maze. El kanji del juego elegido aparece en grande a la izquierda, escrito como un letrero vertical, y el sello de la pantalla cambia con él.
+3. **Íconos propios en pixel art**: cada cartucho tiene su ícono dibujado a mano en una cuadrícula de 10×10, el mismo dentro y fuera de la pantalla.
+4. **Una paleta de grabado**: todos los juegos comparten un set de 21 tintas (sumi, gofun, shu, ai, wakatake, yamabuki, nadeshiko). Cada juego tiene además su color tradicional japonés, que se muestra con su nombre.
+5. **Encendido CRT**: al cambiar de juego la pantalla se apaga y vuelve a encender como un televisor de tubo.
+6. **Pie de página tranquilo**: una pista de qué teclas usar, los FPS y la hora de Tokio junto a la tuya.
 
 ## 🎮 Los 5 juegos
 
@@ -74,7 +75,7 @@ Dentro de cada juego, el panel táctil cambia solo: en Combat A/B son **puño/pa
 ```mermaid
 flowchart LR
   A[index.html] --> B[main.js]
-  B --> S[RetroShell<br/>arranque BIOS · CRT · panel táctil · terminal]
+  B --> S[RetroShell<br/>sello de entrada · CRT · panel táctil · pie de página]
   B --> H[ArcadeStation<br/>carrusel · guía · ciclo de vida]
   H -->|instancia y limpia| G1[Snake]
   H --> G2[Combat]
@@ -87,14 +88,15 @@ flowchart LR
 
 ```
 arcade-station/
-├── index.html                 # Marquesina, fichas de juegos, pantalla CRT, barra de estado
+├── index.html                 # Encabezado, letrero con kanji, pantalla, lista de cartuchos, pie
 ├── src/
 │   ├── main.js                # Une hub + shell (títulos, botones táctiles, transiciones)
 │   ├── hub/ArcadeStation.js   # Carrusel con vistas previas en vivo, guía y carga de juegos
 │   ├── audio/                 # Música del lobby y efectos del hub
-│   ├── shell/                 # Sistema visual compartido con los 5 repos de juegos
+│   ├── shell/                 # Sistema visual (edición washi)
 │   │   ├── RetroShell.js
-│   │   └── shell.css
+│   │   ├── icons.js           # Íconos pixel art y sello hanko
+│   │   └── washi.css
 │   └── games/<juego>/
 │       ├── game/              # Lógica + MenuFX.js (idéntico al repo individual)
 │       └── audio/             # Síntesis propia de cada juego

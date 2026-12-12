@@ -1,13 +1,13 @@
 // =============================================================================
-// RetroShell — shared presentation layer for every JLP arcade cabinet.
-//  • Synthwave room with twinkling star canvas
-//  • BIOS / terminal boot sequence (skippable, once per session)
-//  • Real-hardware control panel: 3/4 SVG joystick + Sanwa-style buttons
-//    that react to the keyboard and work as a touch gamepad
-//  • CRT power-off / power-on transitions
-//  • 90s web-dev status bar: prompt, FPS, clock, hit counter, 88x31 badges
+// RetroShell — presentation layer of Arcade Station (washi edition).
+//  • Washi paper room with a fine grain
+//  • Hanko intro (skippable, once per session)
+//  • Flat ink control panel that works as a touch gamepad
+//  • CRT power-off / power-on transitions on the game screen
+//  • Quiet footer: hint line, frame rate and Tokyo / local time
 // Zero dependencies. Games keep listening to window keydown/keyup (e.code).
 // =============================================================================
+import { hanko } from './icons.js';
 
 const DIR_KEYS = {
   ArrowLeft: 'left', KeyA: 'left',
@@ -33,48 +33,17 @@ const el = (tag, cls, html) => {
   return n;
 };
 
-const JOYSTICK_SVG = (accent) => `
+const JOYSTICK_SVG = () => `
 <svg viewBox="0 0 120 120" aria-hidden="true">
-  <defs>
-    <linearGradient id="jsPlate" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a3a46"/><stop offset="1" stop-color="#0d0d12"/>
-    </linearGradient>
-    <radialGradient id="jsWasher" cx="0.4" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#55555f"/><stop offset="0.45" stop-color="#16161b"/><stop offset="1" stop-color="#000"/>
-    </radialGradient>
-    <linearGradient id="jsShaft" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5b5b66"/><stop offset="0.35" stop-color="#f4f4f8"/>
-      <stop offset="0.6" stop-color="#9a9aa6"/><stop offset="1" stop-color="#3b3b44"/>
-    </linearGradient>
-    <radialGradient id="jsBall" cx="0.36" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.12" stop-color="${accent}" stop-opacity="1"/>
-      <stop offset="0.62" stop-color="${accent}"/>
-      <stop offset="1" stop-color="#1a0006"/>
-    </radialGradient>
-    <radialGradient id="jsBallRim" cx="0.5" cy="0.9" r="0.6">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <!-- base plate -->
-  <ellipse cx="60" cy="96" rx="50" ry="17" fill="#050507"/>
-  <ellipse cx="60" cy="92" rx="50" ry="17" fill="url(#jsPlate)" stroke="#4a4a58" stroke-width="1"/>
-  <g fill="#1a1a20" stroke="#6b6b7a" stroke-width="0.8">
-    <circle cx="20" cy="92" r="2.6"/><circle cx="100" cy="92" r="2.6"/>
-    <circle cx="60" cy="78.5" r="2.2"/><circle cx="60" cy="105.5" r="2.2"/>
+  <circle cx="60" cy="60" r="54" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="60" cy="60" r="30" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 4"/>
+  <g stroke="var(--ink)" stroke-width="2" stroke-linecap="square">
+    <path d="M60 10v8M60 102v8M10 60h8M102 60h8"/>
   </g>
-  <!-- dust washer + gate -->
-  <ellipse cx="60" cy="91" rx="26" ry="9" fill="url(#jsWasher)"/>
-  <ellipse cx="57" cy="88.5" rx="13" ry="2.2" fill="#fff" opacity="0.12"/>
-  <ellipse class="js-shadow" cx="60" cy="92" rx="15" ry="4.5" fill="#000" opacity="0.55"/>
-  <!-- stick -->
+  <circle class="js-shadow" cx="60" cy="63" r="22" fill="var(--ink)" opacity="0.18"/>
   <g class="js-stick">
-    <rect x="55.5" y="44" width="9" height="47" rx="3" fill="url(#jsShaft)"/>
-    <ellipse cx="60" cy="90" rx="7.5" ry="2.6" fill="#2a2a33"/>
-    <circle cx="60" cy="34" r="23" fill="url(#jsBall)"/>
-    <circle cx="60" cy="34" r="23" fill="url(#jsBallRim)"/>
-    <ellipse cx="51" cy="24" rx="8" ry="5" fill="#fff" opacity="0.7" transform="rotate(-28 51 24)"/>
-    <circle cx="68" cy="45" r="2" fill="#fff" opacity="0.25"/>
+    <circle cx="60" cy="60" r="22" fill="var(--seal)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="50" y="50" width="6" height="6" fill="var(--paper)" opacity="0.8"/>
   </g>
 </svg>`;
 
@@ -136,44 +105,10 @@ export class RetroShell {
   // Room
   // ---------------------------------------------------------------------------
   buildRoom() {
-    document.querySelectorAll('.room-perspective-bg').forEach(n => n.remove());
-    const room = el('div', 'sw-room');
+    document.querySelectorAll('.room-perspective-bg, .sw-room').forEach(n => n.remove());
+    const room = el('div', 'washi-room');
     room.setAttribute('aria-hidden', 'true');
-    room.innerHTML = '<canvas class="sw-stars"></canvas><div class="sw-sun"></div><div class="sw-floor"></div><div class="sw-horizon"></div>';
     document.body.prepend(room);
-
-    const c = room.querySelector('canvas');
-    const ctx = c.getContext('2d');
-    let stars = [];
-    const resize = () => {
-      c.width = Math.floor(window.innerWidth / 2);
-      c.height = Math.floor(window.innerHeight * 0.62 / 2);
-      stars = Array.from({ length: 90 }, () => ({
-        x: Math.random() * c.width,
-        y: Math.random() * c.height,
-        s: Math.random() < 0.15 ? 2 : 1,
-        p: Math.random() * Math.PI * 2,
-        v: 0.6 + Math.random() * 2
-      }));
-    };
-    resize();
-    window.addEventListener('resize', resize);
-    const palette = ['#ffffff', '#ffd1f0', '#b5fff4', '#fff2a8'];
-    let last = 0;
-    const draw = (t) => {
-      requestAnimationFrame(draw);
-      if (document.hidden || t - last < 66) return; // ~15 fps is plenty for twinkles
-      last = t;
-      ctx.clearRect(0, 0, c.width, c.height);
-      for (let i = 0; i < stars.length; i++) {
-        const s = stars[i];
-        const a = 0.35 + 0.65 * Math.abs(Math.sin(s.p + t / 1000 * s.v));
-        ctx.globalAlpha = a * (1 - s.y / c.height * 0.6);
-        ctx.fillStyle = palette[i % palette.length];
-        ctx.fillRect(s.x | 0, s.y | 0, s.s, s.s);
-      }
-    };
-    requestAnimationFrame(draw);
   }
 
   // ---------------------------------------------------------------------------
@@ -182,26 +117,18 @@ export class RetroShell {
   buildMarquee() {
     const host = document.querySelector('[data-marquee]');
     if (!host) return;
-    const t = this.opts.title;
-    const flickIdx = Math.max(0, t.length - 2);
-    const titleHtml = [...t].map((ch, i) => i === flickIdx ? `<span class="flick">${ch}</span>` : ch).join('');
-    const msgs = this.opts.ticker.length ? this.opts.ticker : ['INSERT COIN'];
-    const loop = msgs.map(m => `<span>★ ${m}</span>`).join('');
     host.classList.add('marquee');
     host.innerHTML = `
-      <div class="marquee-tag">&lt;<span class="tk">arcade-cabinet</span> <span class="at">game</span>=<span class="vl">"${this.opts.id}"</span> <span class="at">year</span>=<span class="vl">"${this.opts.year}"</span> /&gt;</div>
-      <h1 class="marquee-title">${titleHtml}</h1>
-      <div class="ticker"><div class="ticker-track">${loop}${loop}</div></div>`;
+      <a class="brand" href="./" aria-label="Arcade Station, inicio">
+        ${hanko('駅', 'brand-seal')}
+        <span class="brand-txt"><b class="marquee-title">${this.opts.title}</b><span lang="ja">${this.opts.jp || ''}</span></span>
+      </a>
+      <p class="top-note">Cinco juegos, una sola estación. Música generada en el navegador, sin archivos de audio.</p>
+      <p class="credit" aria-hidden="true"><span lang="ja">クレジット</span> <b>01</b></p>`;
   }
 
   setTitle(title, accent) {
     if (accent) document.documentElement.style.setProperty('--accent', accent);
-    const h = document.querySelector('.marquee-title');
-    if (h && title) {
-      const flickIdx = Math.max(0, title.length - 2);
-      h.innerHTML = [...title].map((ch, i) => i === flickIdx ? `<span class="flick">${ch}</span>` : ch).join('');
-    }
-    if (accent) this.recolorJoystick(accent);
   }
 
   // ---------------------------------------------------------------------------
@@ -250,20 +177,18 @@ export class RetroShell {
     deck.removeAttribute('aria-hidden');
     deck.setAttribute('aria-label', 'Panel de control: joystick y botones');
     deck.innerHTML = `
-      <span class="deck-player-tag">1P</span>
-      <div class="joystick-assembly" role="group" aria-label="Joystick">${JOYSTICK_SVG(this.opts.joystickColor || '#ff2a44')}</div>
+      <div class="joystick-assembly" role="group" aria-label="Joystick">${JOYSTICK_SVG()}</div>
       <div class="deck-center">
         <div class="deck-meta">
           <button class="deck-mini select" type="button" tabindex="-1" data-code="KeyC"><span class="cap"></span>SELECT</button>
           <button class="deck-mini start" type="button" tabindex="-1" data-code="Enter"><span class="cap"></span>START</button>
         </div>
-        <div class="deck-label">★ ${this.opts.title} ${this.opts.year} ★</div>
       </div>
       <div class="buttons-assembly">
         <div class="arcade-btn-socket" data-btn="A"><div class="abtn btn-a"><div class="plunger"></div></div><span class="btn-tag"></span></div>
         <div class="arcade-btn-socket" data-btn="B"><div class="abtn btn-b"><div class="plunger"></div></div><span class="btn-tag"></span></div>
       </div>
-      <div class="deck-stripes"></div>`;
+      `;
 
     this.joystick = deck.querySelector('.joystick-assembly');
     this.btnEls = {
@@ -275,10 +200,7 @@ export class RetroShell {
     this.bindTouchDeck(deck);
   }
 
-  recolorJoystick(color) {
-    const stop = document.querySelectorAll('#jsBall stop');
-    if (stop.length >= 3) { stop[1].setAttribute('stop-color', color); stop[2].setAttribute('stop-color', color); }
-  }
+  recolorJoystick() { /* the ball follows --seal in CSS */ }
 
   /** Change what the A/B buttons send (the hub does this per cartridge). */
   setButtons(buttons) {
@@ -404,100 +326,62 @@ export class RetroShell {
 
   runBoot() {
     this.booting = true;
-    const o = this.opts;
     const scr = el('div', 'boot-screen');
     scr.setAttribute('role', 'dialog');
-    scr.setAttribute('aria-label', 'Secuencia de arranque');
-scr.innerHTML = `<span class="boot-skip">[ESC] skip</span><div class="boot-logo">JLP<span>://</span>ARCADE<small>${o.title} · ${o.year}</small></div><div class="boot-lines"></div><div class="boot-press" hidden>PRESS ANY KEY TO INSERT COIN</div>`;
+    scr.setAttribute('aria-label', 'Pantalla de inicio');
+    scr.innerHTML = `
+      <div class="boot-card">
+        <div class="boot-seal">${hanko('駅', 'hanko')}</div>
+        <p class="boot-jp" lang="ja">アーケード駅</p>
+        <h2 class="boot-title">Arcade Station</h2>
+        <ol class="boot-games" lang="ja"><li>蛇</li><li>拳</li><li>宙</li><li>砕</li><li>迷</li></ol>
+        <p class="boot-press">Pulsa cualquier tecla para entrar</p>
+      </div>
+      <span class="boot-skip">Esc</span>`;
     document.body.appendChild(scr);
-
-    const lines = [
-      `<span class="dim">JLP-BIOS v${o.year}.2 (C) Jose Luis Pineda — Ingenieria en Multimedia</span>`,
-      `CPU: <span class="acc">JS-V8 ES2022</span> @ 60 FPS ......... <span class="ok">OK</span>`,
-      `GPU: Canvas2D 560x420 + CRT shader ........ <span class="ok">OK</span>`,
-      `APU: Web Audio API (oscillators + noise) .. <span class="ok">OK</span>`,
-      `MEM: 0 KB of mp3 / wav / png assets ....... <span class="warn">NONE NEEDED</span>`,
-      `<span class="prompt">jlp@arcade</span>:<span class="path">~</span>$ npm run ${o.id}`,
-      `<span class="dim">&gt; vanilla-js@es6 · zero dependencies · zero bundlers</span>`,
-      `LOADING CARTRIDGE "${o.title}" <span class="boot-bar"><i></i></span>`,
-      `<span class="ok">READY.</span>`
-    ];
-    const box = scr.querySelector('.boot-lines');
-    let i = 0;
-    let timer = null;
-    const next = () => {
-      if (i >= lines.length) { scr.querySelector('.boot-press').hidden = false; return; }
-      const d = el('div', '', lines[i]);
-      box.appendChild(d);
-      const delay = lines[i].includes('boot-bar') ? 950 : 140 + Math.random() * 120;
-      i++;
-      timer = setTimeout(next, delay);
-    };
-    timer = setTimeout(next, 250);
 
     const finish = (e) => {
       if (!this.booting) return;
       if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
       this.booting = false;
-      clearTimeout(timer);
       safeStorage.set('sessionStorage', 'jlp_boot_seen', '1');
       this.handleFirstInput();
       scr.classList.add('is-leaving');
-      setTimeout(() => { scr.remove(); this.powerOn(); }, 430);
+      setTimeout(() => { scr.remove(); this.powerOn(); }, 600);
       window.removeEventListener('keydown', finish, true);
     };
     window.addEventListener('keydown', finish, true);
     scr.addEventListener('pointerdown', finish);
   }
 
-  // ---------------------------------------------------------------------------
-  // Status bar (terminal prompt, FPS, clock, hit counter, 88x31 badges)
-  // ---------------------------------------------------------------------------
   buildStatusBar() {
     const host = document.querySelector('[data-status]');
     if (!host) return;
     const key = 'jlp_plays_' + this.opts.id;
     const plays = (parseInt(safeStorage.get('localStorage', key) || '0', 10) || 0) + 1;
     safeStorage.set('localStorage', key, String(plays));
-    const digits = String(plays).padStart(6, '0').split('').map(d => `<i>${d}</i>`).join('');
 
     host.classList.add('status-bar');
     host.innerHTML = `
-      <div class="status-titlebar">▣ C:\\ARCADE\\${this.opts.id.toUpperCase()}.EXE<span class="dots"><i></i><i></i><i></i></span></div>
-      <div class="status-body">
-        <div class="status-line">
-          <span><span class="prompt">jlp@arcade</span>:<span class="path">~/${this.opts.id}</span>$ <span class="cmd" data-cmd></span><span class="cursor"></span></span>
-        </div>
-        <div class="status-stats">
-          <span>FPS <b data-fps>60</b></span>
-          <span>CLK <b data-clock>--:--</b></span>
-          <span>VISITAS <span class="hit-counter">${digits}</span></span>
-        </div>
-        <div class="badges">
-          <a class="badge-88 b-js" href="${this.opts.repo}" target="_blank" rel="noopener"><strong>JS</strong><span>VANILLA ES6</span></a>
-          <span class="badge-88 b-audio"><strong>♪ WEB</strong>AUDIO API</span>
-          <span class="badge-88 b-nofw"><strong>0 DEPS</strong>NO FRAMEWORK</span>
-          <a class="badge-88 b-src" href="${this.opts.repo}" target="_blank" rel="noopener"><strong>&lt;/&gt;</strong>VIEW SOURCE</a>
-          <a class="badge-88 b-nets" href="https://github.com/Jlpineda12" target="_blank" rel="noopener"><strong>GITHUB</strong>@JLPINEDA12</a>
-        </div>
-      </div>`;
+      <p class="hint" data-cmd></p>
+      <dl class="meters">
+        <div><dt>FPS</dt><dd data-fps>60</dd></div>
+        <div><dt lang="ja">東京</dt><dd data-tokyo>--:--</dd></div>
+        <div><dt>Aquí</dt><dd data-clock>--:--</dd></div>
+        <div><dt>Visitas tuyas</dt><dd>${String(plays).padStart(3, '0')}</dd></div>
+      </dl>
+      <p class="sign">Diseño y código: <a href="https://github.com/Jlpineda12" target="_blank" rel="noopener">José Luis Pineda</a> · <a href="${this.opts.repo}" target="_blank" rel="noopener">Ver el código</a></p>`;
     this.cmdEl = host.querySelector('[data-cmd]');
     this.fpsEl = host.querySelector('[data-fps]');
     this.clockEl = host.querySelector('[data-clock]');
-    this.typeCommand(`./play --cartridge=${this.opts.id} --crt --chiptune`);
+    this.tokyoEl = host.querySelector('[data-tokyo]');
   }
 
-  /** Types a command in the status bar prompt (hub uses this on cartridge change). */
+  /** Shows a one-line hint in the footer (the hub changes it per state). */
   typeCommand(cmd) {
     if (!this.cmdEl) return;
-    clearInterval(this.typeTimer);
-    if (reducedMotion()) { this.cmdEl.textContent = cmd; return; }
-    let i = 0;
-    this.cmdEl.textContent = '';
-    this.typeTimer = setInterval(() => {
-      this.cmdEl.textContent = cmd.slice(0, ++i);
-      if (i >= cmd.length) clearInterval(this.typeTimer);
-    }, 38);
+    this.cmdEl.textContent = cmd;
+    this.cmdEl.classList.remove('in'); void this.cmdEl.offsetWidth; this.cmdEl.classList.add('in');
   }
 
   startMeters() {
@@ -513,6 +397,11 @@ scr.innerHTML = `<span class="boot-skip">[ESC] skip</span><div class="boot-logo"
         if (this.clockEl) {
           const d = new Date();
           this.clockEl.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        }
+        if (this.tokyoEl) {
+          try {
+            this.tokyoEl.textContent = new Date().toLocaleTimeString('es-CO', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false });
+          } catch { /* old browsers */ }
         }
       }
       requestAnimationFrame(tick);
