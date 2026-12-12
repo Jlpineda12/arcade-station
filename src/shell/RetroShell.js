@@ -118,8 +118,9 @@ export class RetroShell {
     const host = document.querySelector('[data-marquee]');
     if (!host) return;
     host.classList.add('marquee');
+    if (host.querySelector('.brand')) return; // already in the HTML (avoids a layout shift)
     host.innerHTML = `
-      <a class="brand" href="./" aria-label="Arcade Station, inicio">
+      <a class="brand" href="./">
         ${hanko('駅', 'brand-seal')}
         <span class="brand-txt"><b class="marquee-title">${this.opts.title}</b><span lang="ja">${this.opts.jp || ''}</span></span>
       </a>
@@ -140,7 +141,7 @@ export class RetroShell {
     this.screen = wrap;
     const old = wrap.querySelector('.lcd-dotmatrix-overlay');
     if (old) old.className = 'crt-overlay';
-    else wrap.appendChild(el('div', 'crt-overlay'));
+    else if (!wrap.querySelector('.crt-overlay')) wrap.appendChild(el('div', 'crt-overlay'));
     wrap.appendChild(el('div', 'crt-glare'));
     if (!wrap.parentElement.classList.contains('screen-bezel')) {
       const bezel = el('div', 'screen-bezel');
@@ -335,7 +336,7 @@ export class RetroShell {
         <p class="boot-jp" lang="ja">アーケード駅</p>
         <h2 class="boot-title">Arcade Station</h2>
         <ol class="boot-games" lang="ja"><li>蛇</li><li>拳</li><li>宙</li><li>砕</li><li>迷</li></ol>
-        <p class="boot-press">Pulsa cualquier tecla para entrar</p>
+        <p class="boot-press"><i aria-hidden="true"></i>Pulsa cualquier tecla para entrar</p>
       </div>
       <span class="boot-skip">Esc</span>`;
     document.body.appendChild(scr);
@@ -363,7 +364,7 @@ export class RetroShell {
 
     host.classList.add('status-bar');
     host.innerHTML = `
-      <p class="hint" data-cmd></p>
+      <p class="hint" data-cmd aria-live="polite"></p>
       <dl class="meters">
         <div><dt>FPS</dt><dd data-fps>60</dd></div>
         <div><dt lang="ja">東京</dt><dd data-tokyo>--:--</dd></div>
@@ -381,7 +382,9 @@ export class RetroShell {
   typeCommand(cmd) {
     if (!this.cmdEl) return;
     this.cmdEl.textContent = cmd;
-    this.cmdEl.classList.remove('in'); void this.cmdEl.offsetWidth; this.cmdEl.classList.add('in');
+    const n = this.cmdEl;
+    n.classList.remove('in');
+    requestAnimationFrame(() => requestAnimationFrame(() => n.classList.add('in')));
   }
 
   startMeters() {

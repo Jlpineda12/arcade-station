@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Arcade Station · アーケード駅 · cinco juegos en una sola estación</title>
   <meta name="description" content="Arcade Station: cinco juegos de arcade (Snake, Combat, Space, Breaker, Maze) en una sola estación, con música chiptune generada en el navegador. Diseño y código de José Luis Pineda.">
   <meta name="theme-color" content="#efeae0">
@@ -11,14 +11,33 @@
   <meta property="og:image" content="https://jlpineda12.github.io/arcade-station/docs/screenshots/hub.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@500;800&display=swap">
+  <!-- fonts load without blocking the first paint; the Japanese ones are cut to the characters this page uses -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@500;800&display=swap&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%A1%C3%A9%C3%AD%C3%B3%C3%BA%C3%B1%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%91%C3%BC%C2%BF%C2%A1%C2%B7%E2%86%90%E2%86%92%C3%97%E2%80%94%E3%81%82%E3%81%86%E3%81%88%E3%81%8B%E3%81%8F%E3%81%93%E3%81%97%E3%81%9D%E3%81%9F%E3%81%A0%E3%81%B3%E3%81%B6%E3%81%B8%E3%81%BE%E3%82%88%E3%82%89%E3%82%92%E3%82%A2%E3%82%AB%E3%82%AF%E3%82%B1%E3%82%B8%E3%83%83%E3%83%88%E3%83%89%E3%83%AA%E3%83%AC%E3%83%BC%E4%BA%AC%E4%BC%8D%E5%8F%82%E5%90%B9%E5%A3%B1%E5%AD%90%E5%AE%99%E5%B1%B1%E5%BC%90%E6%8B%B3%E6%92%AB%E6%9C%B1%E6%9D%B1%E7%A0%95%E7%AB%B9%E8%82%86%E8%89%B2%E8%8B%A5%E8%97%8D%E8%9B%87%E8%BF%B7%E9%A7%85" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@500;800&display=swap&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%A1%C3%A9%C3%AD%C3%B3%C3%BA%C3%B1%C3%81%C3%89%C3%8D%C3%93%C3%9A%C3%91%C3%BC%C2%BF%C2%A1%C2%B7%E2%86%90%E2%86%92%C3%97%E2%80%94%E3%81%82%E3%81%86%E3%81%88%E3%81%8B%E3%81%8F%E3%81%93%E3%81%97%E3%81%9D%E3%81%9F%E3%81%A0%E3%81%B3%E3%81%B6%E3%81%B8%E3%81%BE%E3%82%88%E3%82%89%E3%82%92%E3%82%A2%E3%82%AB%E3%82%AF%E3%82%B1%E3%82%B8%E3%83%83%E3%83%88%E3%83%89%E3%83%AA%E3%83%AC%E3%83%BC%E4%BA%AC%E4%BC%8D%E5%8F%82%E5%90%B9%E5%A3%B1%E5%AD%90%E5%AE%99%E5%B1%B1%E5%BC%90%E6%8B%B3%E6%92%AB%E6%9C%B1%E6%9D%B1%E7%A0%95%E7%AB%B9%E8%82%86%E8%89%B2%E8%8B%A5%E8%97%8D%E8%9B%87%E8%BF%B7%E9%A7%85"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"></noscript>
   <link rel="stylesheet" href="src/shell/washi.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22 shape-rendering=%22crispEdges%22><rect width=%2210%22 height=%2210%22 rx=%221.5%22 fill=%22%23d9482b%22/><path fill=%22%23efeae0%22 d=%22M2 2h6v1H2zM2 4h6v1H2zM4 3h2v5H4zM2 7h2v1H2zM6 7h2v1H6z%22/></svg>">
 </head>
 <body>
   <div class="arcade-viewport">
 
-    <header class="top" data-marquee></header>
+    <header class="top marquee" data-marquee>
+      <a class="brand" href="./">
+        <svg class="brand-seal" viewBox="0 0 100 100" aria-hidden="true">
+  <defs><filter id="inkbleed-39365" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="80" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+  </filter></defs>
+  <g filter="url(#inkbleed-39365)">
+    <rect x="6" y="6" width="88" height="88" rx="9" fill="none" stroke="currentColor" stroke-width="6"/>
+    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="62" fill="currentColor" font-family="'Shippori Mincho B1', serif" font-weight="800">駅</text>
+  </g>
+</svg>
+        <span class="brand-txt"><b class="marquee-title">ARCADE STATION</b><span lang="ja">アーケード駅</span></span>
+      </a>
+      <p class="top-note">Cinco juegos, una sola estación. Música generada en el navegador, sin archivos de audio.</p>
+      <p class="credit" aria-hidden="true"><span lang="ja">クレジット</span> <b>01</b></p>
+    </header>
 
     <aside class="rail" aria-live="polite">
       <span class="rail-num" data-numjp>壱</span>
@@ -28,8 +47,11 @@
     </aside>
 
     <main class="arcade-cabinet">
-      <div class="screen-wrapper">
-        <canvas id="game-canvas" width="560" height="420" aria-label="Pantalla del juego"></canvas>
+      <div class="screen-bezel">
+        <div class="screen-wrapper">
+          <canvas id="game-canvas" width="560" height="420" aria-label="Pantalla del juego"></canvas>
+          <div class="crt-overlay"></div>
+        </div>
       </div>
       <div class="seal" data-seal aria-hidden="true"></div>
       <section class="arcade-control-deck"></section>
@@ -44,7 +66,7 @@
       <p class="swatch" data-swatch></p>
     </nav>
 
-    <footer data-status></footer>
+    <footer class="status-bar" data-status></footer>
   </div>
 
   <script type="module" src="src/main.js"></script>

@@ -42,11 +42,11 @@ window.addEventListener('DOMContentLoaded', () => {
   // Cartridge list: custom pixel icon, kanji, name and number per game
   const cartsHost = document.querySelector('[data-carts]');
   cartsHost.innerHTML = station.cartridges.map((c, i) => `
-    <button class="cartridge-tab-btn" data-idx="${i}" style="--c:${c.color}" aria-label="${c.title}">
-      <span class="ct-num">0${c.num}</span>
+    <button class="cartridge-tab-btn" data-idx="${i}" style="--c:${c.color}" aria-pressed="false">
+      <span class="ct-num" aria-hidden="true">0${c.num}</span>
       ${pixelIcon(c.icon, 'ct-icon')}
       <span class="ct-name">${c.title.replace('PIXEL ', '')}<small>${c.subtitle}</small></span>
-      <span class="ct-kanji" lang="ja">${c.kanji}</span>
+      <span class="ct-kanji" lang="ja" aria-hidden="true">${c.kanji}</span>
     </button>`).join('');
   const pillBtns = [...cartsHost.querySelectorAll('.cartridge-tab-btn')];
 
@@ -56,18 +56,20 @@ window.addEventListener('DOMContentLoaded', () => {
     seal: document.querySelector('[data-seal]'), swatch: document.querySelector('[data-swatch]')
   };
   let railKey = -1;
+  // restart a CSS animation on the next frame instead of forcing a layout
+  const replay = (node, cls) => { node.classList.remove(cls); requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add(cls))); };
   const paintRail = (cart, idx) => {
     if (railKey === idx) return;
     railKey = idx;
     document.documentElement.style.setProperty('--game', cart.color);
     const aside = rail.kanji.parentElement;
-    aside.classList.remove('swap'); void aside.offsetWidth; aside.classList.add('swap');
+    replay(aside, 'swap');
     rail.num.textContent = cart.num_jp;
     rail.kanji.textContent = cart.kanji;
     rail.kana.textContent = cart.kana;
     rail.name.textContent = cart.title.replace('PIXEL ', '');
     rail.seal.innerHTML = hanko(cart.kanji, 'hanko');
-    rail.seal.classList.remove('stamp'); void rail.seal.offsetWidth; rail.seal.classList.add('stamp');
+    replay(rail.seal, 'stamp');
     rail.swatch.innerHTML = `<i></i><span lang="ja">${cart.colorName[0]}</span> ${cart.colorName[1]} · ${cart.color}`;
   };
 
@@ -78,7 +80,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const key = `${st.state}:${st.selectedIndex}`;
     if (key === lastKey) return;
     lastKey = key;
-    pillBtns.forEach((b, i) => b.classList.toggle('is-active', i === st.selectedIndex));
+    pillBtns.forEach((b, i) => { const on = i === st.selectedIndex; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); });
     paintRail(cart, st.selectedIndex);
     document.body.classList.toggle('in-game', st.state === STATION_STATES.IN_GAME);
     if (st.state === STATION_STATES.IN_GAME) {

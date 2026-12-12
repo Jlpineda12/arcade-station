@@ -31,6 +31,7 @@ body {
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--seal); }
@@ -205,9 +206,10 @@ button { font: inherit; color: inherit; }
 .station-top-bar { display: flex; flex-direction: column; gap: 14px; }
 .carts-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--ink-2); }
 .carts-head span { letter-spacing: .3em; color: var(--ink); }
-.cartridge-pills { display: grid; border-top: 1px solid var(--ink); }
+.cartridge-pills { display: grid; border-top: 1px solid var(--ink); min-height: 330px; align-content: start; }
 .cartridge-tab-btn {
   --c: var(--game);
+  position: relative;
   display: grid;
   grid-template-columns: 30px 38px 1fr auto;
   align-items: center;
@@ -254,6 +256,7 @@ button { font: inherit; color: inherit; }
    FOOTER
    -------------------------------------------------------------------------- */
 .status-bar {
+  min-height: 50px;
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 18px 40px;
@@ -355,8 +358,9 @@ button { font: inherit; color: inherit; }
 .boot-games li:nth-child(3) { animation-delay: 1.16s; }
 .boot-games li:nth-child(4) { animation-delay: 1.24s; }
 .boot-games li:nth-child(5) { animation-delay: 1.32s; }
-.boot-press { margin-top: 22px; font-size: 15px; animation: fade-up .6s 1.5s var(--ease) both, breathe 2.4s 2.2s ease-in-out infinite; }
-@keyframes breathe { 50% { opacity: .35; } }
+.boot-press { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 15px; animation: fade-up .6s 1.5s var(--ease) both; }
+.boot-press i { width: 9px; height: 9px; background: var(--seal); animation: breathe 1.2s 2.2s steps(2, jump-none) infinite; }
+@keyframes breathe { 50% { opacity: 0; } }
 .boot-skip { position: absolute; right: 24px; top: 20px; font-size: 13px; color: var(--ink-2); border: 1px solid var(--rule); padding: 2px 8px; }
 .boot-screen.is-leaving { animation: boot-out .6s var(--ease) forwards; }
 @keyframes boot-out { to { opacity: 0; transform: translateY(-2%); visibility: hidden; } }
@@ -379,15 +383,19 @@ button { font: inherit; color: inherit; }
   }
   .marquee { padding-bottom: 12px; gap: 12px; }
   .brand-seal { width: 38px; height: 38px; }
-  .brand-txt b { font-size: 21px; }
-  .credit b { font-size: 18px; }
+  .brand-txt b { font-size: 19px; white-space: nowrap; }
+  .brand-txt span { margin-top: 4px; }
+  .credit { font-size: 12px; white-space: nowrap; }
+  .credit b { font-size: 17px; }
+  .rail { height: 72px; }
+  .rail-kanji { line-height: 1; }
   .rail { position: static; flex-direction: row; align-items: center; gap: 14px; padding: 0; }
   .rail-kanji { font-size: 64px; }
   .rail-kana, .rail-name { writing-mode: horizontal-tb; letter-spacing: .2em; }
   .rail-name { border-top: 0; border-left: 1px solid var(--ink); padding: 2px 0 2px 14px; margin-left: auto; }
   .seal { display: none; }
   .screen-bezel { padding: 8px; }
-  .cartridge-pills { grid-template-columns: repeat(5, 1fr); border-top: 0; gap: 6px; }
+  .cartridge-pills { grid-template-columns: repeat(5, 1fr); border-top: 0; gap: 6px; min-height: 86px; }
   .cartridge-tab-btn {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -396,7 +404,8 @@ button { font: inherit; color: inherit; }
     border: 1px solid var(--rule);
   }
   .cartridge-tab-btn:hover, .cartridge-tab-btn.is-active { padding-left: 4px; }
-  .ct-num, .ct-name { display: none; }
+  .ct-num { display: none; }
+  .ct-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ct-icon { width: 28px; height: 28px; }
   .ct-kanji { font-size: 22px; color: var(--ink-2); }
   .carts-head { font-size: 13px; }
@@ -411,6 +420,7 @@ button { font: inherit; color: inherit; }
     gap: 8px;
     margin-top: 14px;
     padding: 18px 2px 4px;
+    min-height: 140px;
   }
   .joystick-assembly { width: 104px; height: 104px; }
   .deck-meta { flex-direction: column; gap: 8px; }
