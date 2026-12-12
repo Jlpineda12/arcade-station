@@ -239,7 +239,7 @@ export class Ghost {
     if (this.state === GHOST_STATES.FRIGHTENED) {
       // Flash white near expiration
       const flash = (this.frightenedTimer < 2400) && (Math.floor(timestamp / 180) % 2 === 0);
-      bodyColor = flash ? '#fff5ea' : '#3a86ff';
+      bodyColor = flash ? '#efeae0' : '#4f86c6';
     }
 
     ctx.fillStyle = bodyColor;
@@ -262,7 +262,7 @@ export class Ghost {
     // Eyes
     if (this.state === GHOST_STATES.FRIGHTENED) {
       // Frightened face (wiggly pink/white pupils)
-      ctx.fillStyle = '#ff758f';
+      ctx.fillStyle = '#dc8ea8';
       ctx.fillRect(px - 4, py - 3, 2, 2);
       ctx.fillRect(px + 2, py - 3, 2, 2);
       ctx.fillRect(px - 3, py + 2, 6, 2);
@@ -278,14 +278,14 @@ export class Ghost {
     const eyeOffsetY = this.dir.dy * 2.5;
 
     // Eyeballs
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#efeae0';
     ctx.beginPath();
     ctx.arc(px - 3.5, py - 3, 3, 0, Math.PI * 2);
     ctx.arc(px + 3.5, py - 3, 3, 0, Math.PI * 2);
     ctx.fill();
 
     // Pupils looking in movement direction
-    ctx.fillStyle = '#1c0a22';
+    ctx.fillStyle = '#141310';
     ctx.beginPath();
     ctx.arc(px - 3.5 + eyeOffsetX, py - 3 + eyeOffsetY, 1.5, 0, Math.PI * 2);
     ctx.arc(px + 3.5 + eyeOffsetX, py - 3 + eyeOffsetY, 1.5, 0, Math.PI * 2);

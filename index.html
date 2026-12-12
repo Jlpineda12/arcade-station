@@ -3,42 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Arcade Station 1984 | JLP Retro Multi-Game Hub</title>
-  <meta name="description" content="Arcade Station: gabinete retro con 5 juegos (Snake, Combat, Space, Breaker, Maze), música chiptune procedural con Web Audio API y estética synthwave/CRT. Por Jose Luis Pineda.">
-  <meta name="theme-color" content="#07020f">
-  <meta property="og:title" content="Arcade Station 1984 — 5 juegos retro en un gabinete">
-  <meta property="og:description" content="Vanilla JS + Web Audio API. Cero dependencias, cero archivos de audio.">
+  <title>Arcade Station · アーケード駅 · cinco juegos en una sola estación</title>
+  <meta name="description" content="Arcade Station: cinco juegos de arcade (Snake, Combat, Space, Breaker, Maze) en una sola estación, con música chiptune generada en el navegador. Diseño y código de José Luis Pineda.">
+  <meta name="theme-color" content="#efeae0">
+  <meta property="og:title" content="Arcade Station · アーケード駅">
+  <meta property="og:description" content="Cinco juegos de arcade hechos a mano, con su propia música generada en tiempo real.">
   <meta property="og:image" content="https://jlpineda12.github.io/arcade-station/docs/screenshots/hub.png">
-  <link rel="stylesheet" href="src/shell/shell.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕹️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=Shippori+Mincho+B1:wght@500;800&display=swap">
+  <link rel="stylesheet" href="src/shell/washi.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22 shape-rendering=%22crispEdges%22><rect width=%2210%22 height=%2210%22 rx=%221.5%22 fill=%22%23d9482b%22/><path fill=%22%23efeae0%22 d=%22M2 2h6v1H2zM2 4h6v1H2zM4 3h2v5H4zM2 7h2v1H2zM6 7h2v1H6z%22/></svg>">
 </head>
 <body>
   <div class="arcade-viewport">
 
-    <header data-marquee></header>
+    <header class="top" data-marquee></header>
 
-    <nav class="station-top-bar" aria-label="Cartuchos">
-      <div class="cartridge-pills">
-        <button class="cartridge-tab-btn" data-idx="0" style="--c:#00f5d4">🐍 SNAKE</button>
-        <button class="cartridge-tab-btn" data-idx="1" style="--c:#ff334b">🥊 COMBAT</button>
-        <button class="cartridge-tab-btn" data-idx="2" style="--c:#fda415">🚀 SPACE</button>
-        <button class="cartridge-tab-btn" data-idx="3" style="--c:#ff758f">🧱 BREAKER</button>
-        <button class="cartridge-tab-btn" data-idx="4" style="--c:#fee440">🍒 MAZE</button>
-      </div>
-      <button id="btn-return-hub" class="hub-pill-btn" style="display:none;" title="Volver al menú de juegos (Shift + Esc)">
-        ◀ SALIR AL ARCADE HUB
-      </button>
-    </nav>
+    <aside class="rail" aria-live="polite">
+      <span class="rail-num" data-numjp>壱</span>
+      <span class="rail-kanji" data-kanji>蛇</span>
+      <span class="rail-kana" data-kana>へび</span>
+      <span class="rail-name" data-name>SNAKE</span>
+    </aside>
 
     <main class="arcade-cabinet">
       <div class="screen-wrapper">
         <canvas id="game-canvas" width="560" height="420" aria-label="Pantalla del juego"></canvas>
       </div>
+      <div class="seal" data-seal aria-hidden="true"></div>
       <section class="arcade-control-deck"></section>
     </main>
 
+    <nav class="station-top-bar" aria-label="Juegos">
+      <p class="carts-head"><span>カートリッジ</span>Elige un juego</p>
+      <div class="cartridge-pills" data-carts></div>
+      <button id="btn-return-hub" class="hub-pill-btn" style="display:none;" title="Volver al menú (Shift + Esc)">
+        <span aria-hidden="true">←</span> Volver al menú
+      </button>
+      <p class="swatch" data-swatch></p>
+    </nav>
+
     <footer data-status></footer>
-    <p class="arcade-footer">Hecho a mano por <a href="https://github.com/Jlpineda12" target="_blank" rel="noopener">Jose Luis Pineda</a> · Ingeniería en Multimedia · Colombia</p>
   </div>
 
   <script type="module" src="src/main.js"></script>

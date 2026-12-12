@@ -128,31 +128,31 @@ export class MazeMap {
 
         if (tile === TILE_TYPES.WALL) {
           // Retro Double-Line / Beveled Wall Block
-          ctx.fillStyle = '#241a38';
+          ctx.fillStyle = '#141310';
           ctx.fillRect(px, py, ts, ts);
 
-          ctx.strokeStyle = '#4a488a';
+          ctx.strokeStyle = '#2f5d8a';
           ctx.lineWidth = 2;
           ctx.strokeRect(px + 1, py + 1, ts - 2, ts - 2);
 
-          ctx.fillStyle = '#6060a8';
+          ctx.fillStyle = '#2f5d8a';
           ctx.fillRect(px + 4, py + 4, ts - 8, ts - 8);
         } else if (tile === TILE_TYPES.GATE) {
           // Ghost House Gate
-          ctx.fillStyle = '#ff758f';
+          ctx.fillStyle = '#dc8ea8';
           ctx.fillRect(px, py + ts / 2 - 2, ts, 4);
         } else if (tile === TILE_TYPES.DOT) {
           // Food Pellet
-          ctx.fillStyle = '#fda415';
+          ctx.fillStyle = '#f0a81c';
           ctx.fillRect(px + ts / 2 - 2, py + ts / 2 - 2, 4, 4);
         } else if (tile === TILE_TYPES.ENERGIZER && energizerVisible) {
           // Flashing Power Energizer
-          ctx.fillStyle = '#fda415';
+          ctx.fillStyle = '#f0a81c';
           ctx.beginPath();
           ctx.arc(px + ts / 2, py + ts / 2, 6, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = '#fff5ea';
+          ctx.fillStyle = '#efeae0';
           ctx.beginPath();
           ctx.arc(px + ts / 2 - 1, py + ts / 2 - 1, 2, 0, Math.PI * 2);
           ctx.fill();

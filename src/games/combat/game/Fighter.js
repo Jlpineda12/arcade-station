@@ -264,7 +264,7 @@ export class Fighter {
     const bob = (this.state === STATES.IDLE && !isCrouched) ? Math.sin(this.animTick) * 1.5 : 0;
 
     // Shadow on ground
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.4)';
     ctx.beginPath();
     ctx.ellipse(0, 0, this.width * 0.6, 5, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -301,7 +301,7 @@ export class Fighter {
     }
 
     // 2. Torso & Gi
-    ctx.fillStyle = isHit ? '#ffffff' : this.colors.gi;
+    ctx.fillStyle = isHit ? '#efeae0' : this.colors.gi;
     ctx.fillRect(-14, -56 + baseY + bob, 28, 30);
 
     // V-neck opening showing chest
@@ -334,7 +334,7 @@ export class Fighter {
     }
 
     // 4. Head
-    ctx.fillStyle = isHit ? '#ffffff' : this.colors.skin;
+    ctx.fillStyle = isHit ? '#efeae0' : this.colors.skin;
     ctx.fillRect(-10, -74 + baseY + bob, 20, 18);
 
     // Headband
@@ -348,7 +348,7 @@ export class Fighter {
     ctx.fillRect(-10, -80 + baseY + bob, 20, 8);
 
     // Eyes
-    ctx.fillStyle = '#111827';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(3, -66 + baseY + bob, 3, 3);
 
     ctx.restore();

@@ -19,6 +19,7 @@ import { BreakerMusic } from '../games/breaker/audio/BreakerMusic.js';
 import { Game as MazeGame } from '../games/maze/game/Game.js';
 import { SoundEffects as MazeSfx } from '../games/maze/audio/SoundEffects.js';
 import { MazeMusic } from '../games/maze/audio/MazeMusic.js';
+import { drawPixelIcon } from '../shell/icons.js';
 
 export const STATION_STATES = {
   CAROUSEL: 'CAROUSEL',
@@ -45,8 +46,9 @@ export class ArcadeStation {
         num: 1,
         title: 'PIXEL SNAKE',
         subtitle: 'RETRO SLITHER 1976',
-        icon: '🐍',
-        color: '#00f5d4',
+        icon: 'snake',
+        kanji: '蛇', kana: 'へび', num_jp: '壱', colorName: ['若竹色', 'wakatake'],
+        color: '#5dac81',
         hiScoreKey: 'pixel_snake_hiscore',
         GameClass: SnakeGame,
         SfxClass: SnakeSfx,
@@ -61,8 +63,9 @@ export class ArcadeStation {
         num: 2,
         title: 'PIXEL COMBAT',
         subtitle: 'CYBER-RYU VS SHADOW-KEN',
-        icon: '🥊',
-        color: '#ff334b',
+        icon: 'combat',
+        kanji: '拳', kana: 'こぶし', num_jp: '弐', colorName: ['朱色', 'shu'],
+        color: '#d9482b',
         hiScoreKey: 'pixel_combat_hiscore',
         GameClass: CombatGame,
         SfxClass: CombatSfx,
@@ -77,8 +80,9 @@ export class ArcadeStation {
         num: 3,
         title: 'PIXEL SPACE',
         subtitle: 'RETRO INVADERS 1984',
-        icon: '🚀',
-        color: '#fda415',
+        icon: 'space',
+        kanji: '宙', kana: 'そら', num_jp: '参', colorName: ['藍色', 'ai'],
+        color: '#4f86c6',
         hiScoreKey: 'pixel_space_hiscore',
         GameClass: SpaceGame,
         SfxClass: SpaceSfx,
@@ -93,8 +97,9 @@ export class ArcadeStation {
         num: 4,
         title: 'PIXEL BREAKER',
         subtitle: 'RETRO ARKANOID 1986',
-        icon: '🧱',
-        color: '#ff758f',
+        icon: 'breaker',
+        kanji: '砕', kana: 'くだく', num_jp: '肆', colorName: ['撫子色', 'nadeshiko'],
+        color: '#dc8ea8',
         hiScoreKey: 'pixel_breaker_hiscore',
         GameClass: BreakerGame,
         SfxClass: BreakerSfx,
@@ -109,8 +114,9 @@ export class ArcadeStation {
         num: 5,
         title: 'PIXEL MAZE',
         subtitle: 'PAC-CHASER & GHOSTS 1980',
-        icon: '🍒',
-        color: '#fee440',
+        icon: 'maze',
+        kanji: '迷', kana: 'まよう', num_jp: '伍', colorName: ['山吹色', 'yamabuki'],
+        color: '#f0a81c',
         hiScoreKey: 'pixel_maze_hiscore',
         GameClass: MazeGame,
         SfxClass: MazeSfx,
@@ -335,8 +341,9 @@ export class ArcadeStation {
   // DRAW HELPERS
   // ---------------------------------------------------------------------------
   font(px) { return `${px}px "Press Start 2P", monospace`; }
+  jfont(px) { return `${px}px "DotGothic16", monospace`; }
 
-  text(str, x, y, { size = 10, color = '#fff5ea', align = 'center', shadow = null } = {}) {
+  text(str, x, y, { size = 10, color = '#efeae0', align = 'center', shadow = null } = {}) {
     const { ctx } = this;
     // Press Start 2P has no accented capitals: Á→A … (Ñ is supported)
     str = String(str).replace(/[ÁÉÍÓÚ]/g, (c) => ({ Á: 'A', É: 'E', Í: 'I', Ó: 'O', Ú: 'U' })[c]);
@@ -352,54 +359,27 @@ export class ArcadeStation {
 
   drawBackdrop(ctx) {
     const { width: w, height: h, time: t } = this;
-    const accent = this.cartridges[this.selectedIndex].color;
-
-    const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#0c0418');
-    sky.addColorStop(0.55, '#2a0b45');
-    sky.addColorStop(0.56, '#12031f');
-    sky.addColorStop(1, '#06010c');
-    ctx.fillStyle = sky;
+    // sumi ink ground
+    ctx.fillStyle = '#141310';
     ctx.fillRect(0, 0, w, h);
 
-    // stars
-    for (let i = 0; i < 60; i++) {
-      const sx = (i * 97.3) % w;
-      const sy = (i * 53.7) % (h * 0.5);
-      const a = 0.3 + 0.7 * Math.abs(Math.sin(t * (0.8 + (i % 5) * 0.3) + i));
-      ctx.fillStyle = `rgba(255,255,255,${a * 0.8})`;
-      ctx.fillRect(sx | 0, sy | 0, i % 9 === 0 ? 2 : 1, i % 9 === 0 ? 2 : 1);
-    }
+    // faint go-board grid, drifting very slowly
+    ctx.fillStyle = 'rgba(239, 234, 224,0.05)';
+    const step = 28;
+    const off = (t * 4) % step;
+    for (let x = -step + off; x < w; x += step) ctx.fillRect(x | 0, 0, 1, h);
+    for (let y = 0; y < h; y += step) ctx.fillRect(0, y, w, 1);
 
-    // perspective floor grid
-    const horizon = h * 0.56;
-    ctx.save();
-    ctx.strokeStyle = accent;
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 1;
-    const vx = w / 2;
-    for (let i = -12; i <= 12; i++) {
-      ctx.beginPath();
-      ctx.moveTo(vx + i * 14, horizon);
-      ctx.lineTo(vx + i * 90, h);
-      ctx.stroke();
+    // pixel red sun behind the carousel
+    const cx = w / 2;
+    const cy = 214;
+    const r = 118;
+    const p = 6;
+    ctx.fillStyle = 'rgba(201, 56, 31,0.22)';
+    for (let y = -r; y <= r; y += p) {
+      const half = Math.floor(Math.sqrt(r * r - y * y) / p) * p;
+      ctx.fillRect(cx - half, cy + y, half * 2, p - 1);
     }
-    const scroll = (t * 0.6) % 1;
-    for (let i = 0; i < 9; i++) {
-      const p = Math.pow((i + scroll) / 9, 2.2);
-      const y = horizon + p * (h - horizon);
-      ctx.globalAlpha = 0.12 + p * 0.45;
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    ctx.fillStyle = accent;
-    ctx.globalAlpha = 0.9;
-    ctx.fillRect(0, horizon, w, 2);
-    ctx.globalAlpha = 1;
   }
 
   drawPixelHeart(x, y, color) {
@@ -411,7 +391,7 @@ export class ArcadeStation {
     ctx.fillRect(x + 2, y + 8, 10, 3);
     ctx.fillRect(x + 4, y + 11, 6, 2);
     ctx.fillRect(x + 6, y + 13, 2, 2);
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillRect(x + 3, y + 2, 2, 2);
   }
 
@@ -425,9 +405,9 @@ export class ArcadeStation {
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // shadow
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 6 * scale, y + 8 * scale, w, h);
+    // hard ink shadow
+    ctx.fillStyle = '#141310';
+    ctx.fillRect(x + 5 * scale, y + 6 * scale, w, h);
 
     // shell with notched top corners
     const notch = 14 * scale;
@@ -439,17 +419,14 @@ export class ArcadeStation {
     ctx.lineTo(x, y + h);
     ctx.lineTo(x, y + notch);
     ctx.closePath();
-    const body = ctx.createLinearGradient(x, y, x, y + h);
-    body.addColorStop(0, '#4a4458');
-    body.addColorStop(1, '#2a2533');
-    ctx.fillStyle = body;
+    ctx.fillStyle = '#efeae0';
     ctx.fill();
-    ctx.lineWidth = live ? 3 : 2;
-    ctx.strokeStyle = live ? cart.color : '#1a1622';
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = live ? cart.color : '#141310';
     ctx.stroke();
 
     // grip ridges
-    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillStyle = 'rgba(20, 19, 16,0.25)';
     for (let i = 0; i < 5; i++) ctx.fillRect(x + 18 * scale + i * 8 * scale, y + 6 * scale, 4 * scale, 10 * scale);
 
     // label
@@ -459,7 +436,7 @@ export class ArcadeStation {
     const lh = h - 40 * scale;
     ctx.fillStyle = cart.color;
     ctx.fillRect(lx, ly, lw, lh);
-    ctx.fillStyle = '#12051a';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(lx + 4 * scale, ly + 4 * scale, lw - 8 * scale, lh * 0.62);
 
     // live preview window
@@ -474,17 +451,18 @@ export class ArcadeStation {
     const ty = ly + lh * 0.62 + 4 * scale;
     ctx.textAlign = 'center';
     ctx.font = this.font(Math.round(10 * scale));
-    ctx.fillStyle = '#12051a';
+    ctx.fillStyle = '#141310';
     ctx.fillText(cart.title, cx, ty + 18 * scale);
     ctx.font = this.font(Math.max(5, Math.round(6 * scale)));
     ctx.fillText(cart.subtitle.slice(0, 26), cx, ty + 32 * scale);
 
-    // cart number badge
-    ctx.fillStyle = '#12051a';
-    ctx.fillRect(x + w - 40 * scale, y + 4 * scale, 30 * scale, 14 * scale);
-    ctx.fillStyle = cart.color;
-    ctx.font = this.font(Math.max(5, Math.round(7 * scale)));
-    ctx.fillText(`#${cart.num}`, x + w - 25 * scale, y + 15 * scale);
+    // pixel icon + kanji on the shell
+    drawPixelIcon(ctx, cart.icon, x + w - 34 * scale, y + 4 * scale, 14 * scale, '#141310');
+    ctx.fillStyle = '#c9381f';
+    ctx.font = this.jfont(Math.max(8, Math.round(13 * scale)));
+    ctx.textAlign = 'left';
+    ctx.fillText(cart.kanji, x + 60 * scale, y + 16 * scale);
+    ctx.textAlign = 'center';
 
     ctx.restore();
   }
@@ -493,55 +471,55 @@ export class ArcadeStation {
   drawPreview(id, x, y, w, h, t, color) {
     const { ctx } = this;
     const px = Math.max(2, Math.round(w / 46));
-    ctx.fillStyle = '#12051a';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(x, y, w, h);
 
     if (id === 'snake') {
-      ctx.strokeStyle = 'rgba(0,245,212,0.08)';
+      ctx.strokeStyle = 'rgba(169, 211, 184,0.08)';
       for (let gx = 0; gx < w; gx += px * 3) { ctx.beginPath(); ctx.moveTo(x + gx, y); ctx.lineTo(x + gx, y + h); ctx.stroke(); }
       const len = 14;
       for (let i = 0; i < len; i++) {
         const s = t * 3 - i * 0.22;
         const sx = x + w / 2 + Math.cos(s) * w * 0.33;
         const sy = y + h / 2 + Math.sin(s * 2) * h * 0.28;
-        ctx.fillStyle = i === 0 ? '#ffffff' : (i % 2 ? '#00f5d4' : '#00c9ae');
+        ctx.fillStyle = i === 0 ? '#efeae0' : (i % 2 ? '#a9d3b8' : '#5dac81');
         ctx.fillRect(Math.round(sx), Math.round(sy), px * 2, px * 2);
       }
-      ctx.fillStyle = '#ff334b';
+      ctx.fillStyle = '#d9482b';
       ctx.fillRect(x + w * 0.82, y + h * 0.2, px * 2, px * 2);
-      ctx.fillStyle = '#39ff14';
+      ctx.fillStyle = '#5dac81';
       ctx.fillRect(x + w * 0.82 + px, y + h * 0.2 - px, px, px);
     } else if (id === 'combat') {
-      ctx.fillStyle = '#ff9a3c';
+      ctx.fillStyle = '#f0a81c';
       ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, h * 0.22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2a0b2f';
+      ctx.fillStyle = '#24211c';
       ctx.fillRect(x, y + h * 0.78, w, h * 0.22);
       const bob = Math.round(Math.sin(t * 6) * px * 0.5);
       const drawFighter = (fx, gi, belt, dir) => {
         const fy = y + h * 0.78 - px * 11 + bob;
-        ctx.fillStyle = '#fed7aa'; ctx.fillRect(fx, fy, px * 3, px * 3);
+        ctx.fillStyle = '#f5d27a'; ctx.fillRect(fx, fy, px * 3, px * 3);
         ctx.fillStyle = belt; ctx.fillRect(fx, fy, px * 3, px);
         ctx.fillStyle = gi; ctx.fillRect(fx - px, fy + px * 3, px * 5, px * 4);
         ctx.fillRect(fx + (dir > 0 ? px * 4 : -px * 3), fy + px * 4, px * 2, px);
         ctx.fillRect(fx - px, fy + px * 7, px * 2, px * 4);
         ctx.fillRect(fx + px * 2, fy + px * 7, px * 2, px * 4);
       };
-      drawFighter(x + w * 0.2, '#00bbf9', '#ff334b', 1);
-      drawFighter(x + w * 0.72, '#ff2a44', '#fee440', -1);
+      drawFighter(x + w * 0.2, '#9cbfe0', '#d9482b', 1);
+      drawFighter(x + w * 0.72, '#d9482b', '#f5d27a', -1);
       const p = (t * 0.7) % 1;
       const fbx = x + w * 0.3 + p * w * 0.4;
-      ctx.fillStyle = '#7df9ff';
+      ctx.fillStyle = '#a9d3b8';
       ctx.fillRect(fbx, y + h * 0.78 - px * 7, px * 3, px * 2);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#efeae0';
       ctx.fillRect(fbx + px, y + h * 0.78 - px * 7, px, px * 2);
     } else if (id === 'space') {
       for (let i = 0; i < 18; i++) {
-        ctx.fillStyle = `rgba(255,255,255,${0.3 + (i % 3) * 0.2})`;
+        ctx.fillStyle = `rgba(239, 234, 224,${0.3 + (i % 3) * 0.2})`;
         ctx.fillRect(x + (i * 37) % w, y + ((i * 23 + t * 20) % h), 1, 1);
       }
       const off = Math.sin(t * 1.5) * w * 0.08;
       const frame = Math.floor(t * 3) % 2;
-      const cols = ['#ff334b', '#fda415', '#00f5d4'];
+      const cols = ['#d9482b', '#f0a81c', '#a9d3b8'];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 6; c++) {
           const ax = x + w * 0.14 + c * w * 0.13 + off;
@@ -553,14 +531,14 @@ export class ArcadeStation {
         }
       }
       const sx = x + w / 2 + Math.sin(t * 2.1) * w * 0.3;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#efeae0';
       ctx.fillRect(sx - px * 2, y + h * 0.84, px * 5, px * 2);
       ctx.fillRect(sx, y + h * 0.84 - px, px, px);
       const shot = (t * 2.4) % 1;
-      ctx.fillStyle = '#fee440';
+      ctx.fillStyle = '#f5d27a';
       ctx.fillRect(sx, y + h * 0.84 - px - shot * h * 0.6, px, px * 2);
     } else if (id === 'breaker') {
-      const bc = ['#fda415', '#ff334b', '#ff758f', '#00f5d4'];
+      const bc = ['#f0a81c', '#d9482b', '#dc8ea8', '#a9d3b8'];
       const bw = (w - px * 4) / 7;
       for (let r = 0; r < 4; r++) {
         for (let c = 0; c < 7; c++) {
@@ -572,13 +550,13 @@ export class ArcadeStation {
       const tri = (v) => 1 - Math.abs((v % 2) - 1);
       const bx = x + px + tri(t * 0.9) * (w - px * 3);
       const by = y + h * 0.35 + tri(t * 1.3) * (h * 0.5);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#efeae0';
       ctx.fillRect(bx, by, px * 1.5, px * 1.5);
       const padX = Math.min(Math.max(bx - px * 4, x), x + w - px * 9);
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillRect(padX, y + h - px * 3, px * 9, px * 1.5);
     } else if (id === 'maze') {
-      ctx.strokeStyle = '#3c4bd6';
+      ctx.strokeStyle = '#4f86c6';
       ctx.lineWidth = Math.max(2, px * 0.8);
       ctx.strokeRect(x + px, y + px, w - px * 2, h - px * 2);
       ctx.strokeRect(x + w * 0.2, y + h * 0.3, w * 0.6, h * 0.4);
@@ -587,10 +565,10 @@ export class ArcadeStation {
       const pacX = x + w * 0.1 + p * w * 0.8;
       for (let i = 0; i < 10; i++) {
         const dx = x + w * 0.1 + (i / 9) * w * 0.8;
-        if (dx > pacX) { ctx.fillStyle = '#fee440'; ctx.fillRect(dx, lane, px * 0.8, px * 0.8); }
+        if (dx > pacX) { ctx.fillStyle = '#f5d27a'; ctx.fillRect(dx, lane, px * 0.8, px * 0.8); }
       }
       const mouth = Math.abs(Math.sin(t * 12)) * 0.7;
-      ctx.fillStyle = '#fee440';
+      ctx.fillStyle = '#f5d27a';
       ctx.beginPath();
       ctx.moveTo(pacX, lane);
       ctx.arc(pacX, lane, px * 2.2, mouth, Math.PI * 2 - mouth);
@@ -598,18 +576,18 @@ export class ArcadeStation {
       ctx.fill();
       const gx = pacX - w * 0.22;
       if (gx > x) {
-        ctx.fillStyle = Math.floor(t * 4) % 2 ? '#ff5fa2' : '#ff334b';
+        ctx.fillStyle = Math.floor(t * 4) % 2 ? '#dc8ea8' : '#d9482b';
         ctx.fillRect(gx - px * 2, lane - px * 2, px * 4, px * 4);
-        ctx.fillStyle = '#fff';
+        ctx.fillStyle = '#efeae0';
         ctx.fillRect(gx - px, lane - px, px, px);
         ctx.fillRect(gx + px * 0.5, lane - px, px, px);
       }
-      ctx.fillStyle = '#ff334b';
+      ctx.fillStyle = '#d9482b';
       ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, px * 1.4, 0, Math.PI * 2); ctx.fill();
     }
 
     // label scanlines
-    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.fillStyle = 'rgba(20, 19, 16,0.18)';
     for (let sy = 0; sy < h; sy += 3) ctx.fillRect(x, y + sy, w, 1);
     ctx.strokeStyle = color;
     ctx.globalAlpha = 0.5;
@@ -624,29 +602,24 @@ export class ArcadeStation {
     const current = this.cartridges[this.selectedIndex];
 
     // HUD
-    this.text('ARCADE STATION', 24, 30, { size: 10, align: 'left', shadow: '#000' });
+    this.text('ARCADE STATION', 24, 30, { size: 9, align: 'left' });
     const hi = (typeof localStorage !== 'undefined' && localStorage.getItem(current.hiScoreKey)) || '123000';
-    this.text(`HI ${String(hi).padStart(6, '0')}`, 24, 48, { size: 9, color: current.color, align: 'left' });
-    for (let i = 0; i < 3; i++) this.drawPixelHeart(w - 98 + i * 24, 20, current.color);
-    if (Math.floor(t * 2) % 2 === 0) this.text('CREDIT 01', w - 24, 52, { size: 7, color: '#b39ebd', align: 'right' });
+    this.text(`HI ${String(hi).padStart(6, '0')}`, 24, 48, { size: 8, color: current.color, align: 'left' });
+    ctx.font = this.jfont(14);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(239, 234, 224,0.6)';
+    ctx.fillText('クレジット 01', w - 24, 30);
+    ctx.fillStyle = '#c9381f';
+    ctx.fillText(`${current.num_jp} / 伍`, w - 24, 50);
 
-    // Wavy title
-    ctx.font = this.font(18);
-    const title = 'SELECT CARTRIDGE';
-    const total = ctx.measureText(title).width;
-    let tx = cx - total / 2;
-    ctx.textAlign = 'left';
-    for (let i = 0; i < title.length; i++) {
-      const ch = title[i];
-      const cw = ctx.measureText(ch).width;
-      const dy = Math.sin(t * 4 + i * 0.5) * 3;
-      ctx.fillStyle = '#5a1a00';
-      ctx.fillText(ch, tx + 2, 92 + dy + 3);
-      const hue = (i / title.length + t * 0.15) % 1;
-      ctx.fillStyle = hue < 0.5 ? '#fc7814' : '#fda415';
-      ctx.fillText(ch, tx, 92 + dy);
-      tx += cw;
-    }
+    // Title: one line, one red mark
+    this.text('SELECT CARTRIDGE', cx, 86, { size: 14 });
+    ctx.font = this.jfont(13);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(239, 234, 224,0.55)';
+    ctx.fillText('カートリッジをえらぶ', cx, 106);
+    ctx.fillStyle = '#c9381f';
+    ctx.fillRect(cx - 12, 114, 24, 3);
 
     // Carousel ring: draw far carts first
     const items = [];
@@ -668,15 +641,15 @@ export class ArcadeStation {
 
     // Arrows (pulse in direction of travel)
     const pulse = Math.sin(t * 6) * 3;
-    this.text('◀', 26 - Math.max(0, pulse), 226, { size: 18, color: '#fda415', align: 'center' });
-    this.text('▶', w - 26 + Math.max(0, pulse), 226, { size: 18, color: '#fda415', align: 'center' });
+    this.text('◀', 26 - Math.max(0, pulse), 226, { size: 16, color: '#efeae0', align: 'center' });
+    this.text('▶', w - 26 + Math.max(0, pulse), 226, { size: 16, color: '#efeae0', align: 'center' });
 
     // Prompts
     if (Math.floor(t * 2.2) % 2 === 0) {
-      this.text('PRESS START', cx, 352, { size: 14, color: current.color, shadow: '#000' });
+      this.text('PRESS START', cx, 352, { size: 13, color: current.color });
     }
-    this.text('[ENTER] JUGAR  ·  [C] CONTROLES', cx, 380, { size: 7, color: '#d6c6e0' });
-    this.text('◀ ▶ NAVEGAR  ·  [1-5] SELECCIÓN RÁPIDA', cx, 398, { size: 7, color: '#8c7a99' });
+    this.text('[ENTER] JUGAR  ·  [C] CONTROLES', cx, 380, { size: 7, color: '#efeae0' });
+    this.text('◀ ▶ NAVEGAR  ·  [1-5] SELECCIÓN RÁPIDA', cx, 398, { size: 7, color: '#8f897d' });
   }
 
   renderControls() {
@@ -684,24 +657,28 @@ export class ArcadeStation {
     const cx = w / 2;
     const cart = this.cartridges[this.guidePage];
 
-    ctx.fillStyle = 'rgba(10, 4, 16, 0.82)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.9)';
     ctx.fillRect(0, 0, w, this.height);
 
-    this.text('★ HOW TO PLAY ★', cx, 40, { size: 16, color: '#fda415', shadow: '#5a1a00' });
+    this.text('HOW TO PLAY', cx, 36, { size: 14 });
+    ctx.font = this.jfont(12);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#c9381f';
+    ctx.fillText(`${cart.kanji} · あそびかた`, cx, 54);
 
     // Panel
     const px = 40;
     const py = 62;
     const pw = w - 80;
     const ph = 282;
-    ctx.fillStyle = 'rgba(25, 12, 30, 0.95)';
+    ctx.fillStyle = '#24211c';
     ctx.fillRect(px, py, pw, ph);
     ctx.strokeStyle = cart.color;
     ctx.lineWidth = 2;
     ctx.strokeRect(px, py, pw, ph);
     ctx.fillStyle = cart.color;
     ctx.fillRect(px, py, pw, 30);
-    this.text(`${cart.num}/5  ${cart.title}`, cx, py + 20, { size: 10, color: '#12051a' });
+    this.text(`${cart.num}/5  ${cart.title}`, cx, py + 20, { size: 10, color: '#141310' });
 
     // Preview strip
     this.drawPreview(cart.id, px + 14, py + 42, 150, 104, this.time, cart.color);
@@ -713,22 +690,22 @@ export class ArcadeStation {
       const left = idx < 4 ? px + 180 : px + 14;
       const right = px + pw - 14;
       if (idx === 4) y = py + 168;
-      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.fillStyle = 'rgba(239, 234, 224,0.05)';
       ctx.fillRect(left - 4, y - 12, right - left + 8, 18);
       this.text(row[0], left, y, { size: 7, color: cart.color, align: 'left' });
-      this.text(row[1], right, y, { size: 7, color: '#fff5ea', align: 'right' });
+      this.text(row[1], right, y, { size: 7, color: '#efeae0', align: 'right' });
       y += 24;
     });
 
-    this.text('SHIFT+ESC O BOTÓN ROJO: SALIR AL HUB', cx, py + ph - 14, { size: 7, color: '#00f5d4' });
+    this.text('SHIFT+ESC: VOLVER AL MENÚ', cx, py + ph - 14, { size: 7, color: '#8f897d' });
 
     // Page arrows and dots
-    this.text('◀', 20, 210, { size: 14, color: '#fda415' });
-    this.text('▶', w - 20, 210, { size: 14, color: '#fda415' });
+    this.text('◀', 20, 210, { size: 14, color: '#efeae0' });
+    this.text('▶', w - 20, 210, { size: 14, color: '#efeae0' });
     for (let i = 0; i < this.cartridges.length; i++) {
-      ctx.fillStyle = i === this.guidePage ? cart.color : 'rgba(255,255,255,0.25)';
+      ctx.fillStyle = i === this.guidePage ? cart.color : 'rgba(239, 234, 224,0.25)';
       ctx.fillRect(cx - 40 + i * 18, 362, 10, 10);
     }
-    this.text('[ENTER] / [ESC] VOLVER', cx, 398, { size: 8, color: '#b39ebd' });
+    this.text('[ENTER] / [ESC] VOLVER', cx, 398, { size: 8, color: '#8f897d' });
   }
 }

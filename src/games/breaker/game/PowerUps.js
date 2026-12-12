@@ -1,11 +1,11 @@
 // Falling Power-Up Capsule Entities
 
 export const POWERUP_TYPES = {
-  WIDE: { id: 'W', name: 'WIDE PADDLE', color: '#00f5d4', textColor: '#102520' },
-  MULTI: { id: 'M', name: 'MULTI-BALL', color: '#fda415', textColor: '#2e1c05' },
-  LASER: { id: 'L', name: 'LASER CANNONS', color: '#ff334b', textColor: '#ffffff' },
-  SLOW: { id: 'S', name: 'SLOW BALL', color: '#a7f3d0', textColor: '#064e3b' },
-  HEART: { id: 'H', name: 'EXTRA HEART', color: '#ff758f', textColor: '#ffffff' }
+  WIDE: { id: 'W', name: 'WIDE PADDLE', color: '#a9d3b8', textColor: '#24211c' },
+  MULTI: { id: 'M', name: 'MULTI-BALL', color: '#f0a81c', textColor: '#24211c' },
+  LASER: { id: 'L', name: 'LASER CANNONS', color: '#d9482b', textColor: '#efeae0' },
+  SLOW: { id: 'S', name: 'SLOW BALL', color: '#a9d3b8', textColor: '#2f6b4c' },
+  HEART: { id: 'H', name: 'EXTRA HEART', color: '#dc8ea8', textColor: '#efeae0' }
 };
 
 export class PowerUpManager {
@@ -81,7 +81,7 @@ export class PowerUpManager {
       const py = Math.round(item.y - item.height / 2);
 
       // Pill Background
-      ctx.fillStyle = '#1e1024';
+      ctx.fillStyle = '#141310';
       ctx.fillRect(px - 1, py - 1, item.width + 2, item.height + 2);
 
       ctx.fillStyle = item.type.color;

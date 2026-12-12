@@ -262,7 +262,7 @@ export class Game {
       } else if (event === 'paddle_hit') {
         this.sfx.paddleHit();
         this.combo = 0; // Reset combo when touching paddle
-        this.particles.explode(ball.x, this.paddle.y, '#fda415', 5, 2);
+        this.particles.explode(ball.x, this.paddle.y, '#f0a81c', 5, 2);
       }
 
       // Check Ball vs Bricks
@@ -398,7 +398,7 @@ export class Game {
 
   drawGrid(ctx) {
     ctx.save();
-    ctx.strokeStyle = 'rgba(92, 54, 102, 0.35)';
+    ctx.strokeStyle = 'rgba(143, 74, 98, 0.35)';
     ctx.lineWidth = 1;
 
     const step = 28;
@@ -427,7 +427,7 @@ export class Game {
 
       if (i < count) {
         // Active Amber Heart
-        ctx.fillStyle = '#fda415';
+        ctx.fillStyle = '#f0a81c';
         ctx.fillRect(x + 2, y, 4, 3);
         ctx.fillRect(x + 8, y, 4, 3);
         ctx.fillRect(x, y + 3, 14, 5);
@@ -436,11 +436,11 @@ export class Game {
         ctx.fillRect(x + 6, y + 13, 2, 2);
 
         // Core Glint
-        ctx.fillStyle = '#fff5ea';
+        ctx.fillStyle = '#efeae0';
         ctx.fillRect(x + 3, y + 2, 2, 2);
       } else {
         // Empty Heart Outline
-        ctx.fillStyle = 'rgba(90, 50, 100, 0.4)';
+        ctx.fillStyle = 'rgba(143, 74, 98, 0.4)';
         ctx.fillRect(x, y, 14, 14);
       }
     }
@@ -460,20 +460,20 @@ export class Game {
   renderControls() {
     const { ctx, width } = this;
     drawThemedBackdrop(ctx, 'breaker', this.canvas.width, this.canvas.height);
-    ctx.fillStyle = 'rgba(8, 3, 14, 0.55)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.55)';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
     ctx.textAlign = 'center';
     const cx = width / 2;
 
     ctx.font = '18px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
-    ctx.fillText('★ HOW TO PLAY ★', cx, 55);
+    ctx.fillStyle = '#f0a81c';
+    ctx.fillText('HOW TO PLAY', cx, 55);
 
     // Box
-    ctx.fillStyle = 'rgba(25, 12, 30, 0.75)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.75)';
     ctx.fillRect(40, 75, width - 80, 265);
-    ctx.strokeStyle = '#fda415';
+    ctx.strokeStyle = '#f0a81c';
     ctx.lineWidth = 2;
     ctx.strokeRect(40, 75, width - 80, 265);
 
@@ -491,18 +491,18 @@ export class Game {
     let y = 110;
     lines.forEach(item => {
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillText(item.k, 60, y);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#fff5ea';
+      ctx.fillStyle = '#efeae0';
       ctx.fillText(item.d, width - 60, y);
       y += 29;
     });
 
     ctx.textAlign = 'center';
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [ENTER] OR [ESC] TO RETURN', cx, 375);
 
     ctx.restore();
@@ -514,18 +514,18 @@ export class Game {
 
     // Top-Left: SCORE & LEVEL
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('SCORE', 34, 40);
 
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText(this.score.toString().padStart(6, '0'), 34, 60);
 
-    ctx.fillStyle = '#00f5d4';
+    ctx.fillStyle = '#a9d3b8';
     ctx.fillText(`LVL ${this.bricks.currentLevel}`, 130, 60);
 
     // Combo Counter
     if (this.combo > 1) {
-      ctx.fillStyle = '#ff758f';
+      ctx.fillStyle = '#dc8ea8';
       ctx.font = '10px "Press Start 2P", monospace';
       ctx.fillText(`${this.combo}x COMBO`, 210, 60);
     }
@@ -539,16 +539,16 @@ export class Game {
   renderPauseOverlay() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(30, 14, 38, 0.8)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.8)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '24px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText('PAUSED', this.width / 2, this.height / 2);
 
     ctx.font = '11px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [P] OR [ESC] TO RESUME', this.width / 2, this.height / 2 + 36);
     ctx.restore();
   }
@@ -556,19 +556,19 @@ export class Game {
   renderLevelClearOverlay() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(30, 14, 38, 0.85)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.85)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '24px "Press Start 2P", monospace';
-    ctx.fillStyle = '#00f5d4';
+    ctx.fillStyle = '#a9d3b8';
     ctx.fillText('LEVEL CLEARED!', this.width / 2, 180);
 
     ctx.font = '12px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText('+1000 BONUS POINTS', this.width / 2, 220);
 
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [SPACE] FOR NEXT LEVEL', this.width / 2, 270);
     ctx.restore();
   }
@@ -576,23 +576,23 @@ export class Game {
   renderGameOver() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(30, 14, 38, 0.88)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.88)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '26px "Press Start 2P", monospace';
-    ctx.fillStyle = '#ff334b';
+    ctx.fillStyle = '#d9482b';
     ctx.fillText('GAME OVER', this.width / 2, 170);
 
     ctx.font = '13px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText(`FINAL SCORE: ${this.score}`, this.width / 2, 215);
 
     ctx.font = '11px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText('PRESS [ENTER] TO REPLAY', this.width / 2, 280);
 
-    ctx.fillStyle = '#b39ebd';
+    ctx.fillStyle = '#9cbfe0';
     ctx.fillText('PRESS [ESC] FOR MAIN MENU', this.width / 2, 310);
     ctx.restore();
   }

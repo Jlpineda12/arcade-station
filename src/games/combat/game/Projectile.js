@@ -1,7 +1,7 @@
 // Hadouken / Energy Projectile Entity
 
 export class Projectile {
-  constructor({ x, y, direction, owner, color = '#00f5d4', glowColor = 'rgba(0, 245, 212, 0.6)' }) {
+  constructor({ x, y, direction, owner, color = '#a9d3b8', glowColor = 'rgba(169, 211, 184, 0.6)' }) {
     this.x = x;
     this.y = y;
     this.direction = direction; // 1 (right) or -1 (left)
@@ -50,8 +50,8 @@ export class Projectile {
     // Main Energy Orb with Glow
     ctx.globalAlpha = 1.0;
     ctx.shadowColor = this.glowColor;
-    ctx.shadowBlur = 16;
-    ctx.fillStyle = '#ffffff';
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#efeae0';
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();

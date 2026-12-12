@@ -4,6 +4,7 @@ import { HubSoundEffects } from './audio/HubSoundEffects.js';
 import { HubMusic } from './audio/HubMusic.js';
 import { ArcadeStation, STATION_STATES } from './hub/ArcadeStation.js';
 import { RetroShell } from './shell/RetroShell.js';
+import { pixelIcon, hanko } from './shell/icons.js';
 
 const HUB_BUTTONS = {
   A: { code: 'Enter', alt: ['Space'], label: 'PLAY' },
@@ -29,23 +30,46 @@ window.addEventListener('DOMContentLoaded', () => {
   const shell = new RetroShell({
     id: 'arcade-station',
     title: 'ARCADE STATION',
-    accent: '#00f5d4',
-    accent2: '#ff2e88',
+    accent: '#5dac81',
+    accent2: '#d9482b',
     year: '1984',
     repo: 'https://github.com/Jlpineda12/arcade-station',
     buttons: HUB_BUTTONS,
-    ticker: [
-      '5 JUEGOS · 1 GABINETE',
-      'SNAKE · COMBAT · SPACE · BREAKER · MAZE',
-      'MÚSICA CHIPTUNE 100% PROCEDURAL',
-      'HECHO CON VANILLA JS + WEB AUDIO API',
-      '0 DEPENDENCIAS · 0 MP3 · 0 FRAMEWORKS',
-      'INSERT COIN TO CONTINUE'
-    ],
+    jp: 'アーケード駅',
     onFirstInput: startAudio
   }).init();
 
-  const pillBtns = [...document.querySelectorAll('.cartridge-tab-btn')];
+  // Cartridge list: custom pixel icon, kanji, name and number per game
+  const cartsHost = document.querySelector('[data-carts]');
+  cartsHost.innerHTML = station.cartridges.map((c, i) => `
+    <button class="cartridge-tab-btn" data-idx="${i}" style="--c:${c.color}" aria-label="${c.title}">
+      <span class="ct-num">0${c.num}</span>
+      ${pixelIcon(c.icon, 'ct-icon')}
+      <span class="ct-name">${c.title.replace('PIXEL ', '')}<small>${c.subtitle}</small></span>
+      <span class="ct-kanji" lang="ja">${c.kanji}</span>
+    </button>`).join('');
+  const pillBtns = [...cartsHost.querySelectorAll('.cartridge-tab-btn')];
+
+  const rail = {
+    num: document.querySelector('[data-numjp]'), kanji: document.querySelector('[data-kanji]'),
+    kana: document.querySelector('[data-kana]'), name: document.querySelector('[data-name]'),
+    seal: document.querySelector('[data-seal]'), swatch: document.querySelector('[data-swatch]')
+  };
+  let railKey = -1;
+  const paintRail = (cart, idx) => {
+    if (railKey === idx) return;
+    railKey = idx;
+    document.documentElement.style.setProperty('--game', cart.color);
+    const aside = rail.kanji.parentElement;
+    aside.classList.remove('swap'); void aside.offsetWidth; aside.classList.add('swap');
+    rail.num.textContent = cart.num_jp;
+    rail.kanji.textContent = cart.kanji;
+    rail.kana.textContent = cart.kana;
+    rail.name.textContent = cart.title.replace('PIXEL ', '');
+    rail.seal.innerHTML = hanko(cart.kanji, 'hanko');
+    rail.seal.classList.remove('stamp'); void rail.seal.offsetWidth; rail.seal.classList.add('stamp');
+    rail.swatch.innerHTML = `<i></i><span lang="ja">${cart.colorName[0]}</span> ${cart.colorName[1]} · ${cart.color}`;
+  };
 
   // Keep marquee, joystick color, deck buttons and terminal prompt in sync
   let lastKey = '';
@@ -55,16 +79,18 @@ window.addEventListener('DOMContentLoaded', () => {
     if (key === lastKey) return;
     lastKey = key;
     pillBtns.forEach((b, i) => b.classList.toggle('is-active', i === st.selectedIndex));
+    paintRail(cart, st.selectedIndex);
+    document.body.classList.toggle('in-game', st.state === STATION_STATES.IN_GAME);
     if (st.state === STATION_STATES.IN_GAME) {
       shell.setTitle(cart.title, cart.color);
       shell.setButtons(cart.buttons);
-      shell.typeCommand(`./play --cartridge=${cart.id}  # SHIFT+ESC = salir`);
+      shell.typeCommand(`Jugando ${cart.title.replace('PIXEL ', '')}. Shift + Esc para volver.`);
     } else {
       shell.setTitle('ARCADE STATION', cart.color);
       shell.setButtons(HUB_BUTTONS);
       shell.typeCommand(st.state === STATION_STATES.CONTROLS
-        ? `man ${cart.id}  # guía de controles`
-        : `ls cartridges/ && ./select --slot=${cart.num}  # ${cart.id}`);
+        ? `Controles de ${cart.title.replace('PIXEL ', '')}. Enter o Esc para volver.`
+        : '← → para elegir · Enter para jugar · C para ver los controles');
     }
   };
   station.requestLaunch = (launch) => shell.powerCycle(launch);

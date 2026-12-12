@@ -22,7 +22,7 @@ export class ParticleSystem {
     }
   }
 
-  explode(x, y, color = '#fda415', count = 10, speed = 3.5) {
+  explode(x, y, color = '#f0a81c', count = 10, speed = 3.5) {
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const velocity = (Math.random() * 0.7 + 0.3) * speed;
@@ -68,7 +68,7 @@ export class ParticleSystem {
 
     // Stars
     for (const s of this.stars) {
-      ctx.fillStyle = `rgba(255, 245, 234, ${s.alpha})`;
+      ctx.fillStyle = `rgba(239, 234, 224, ${s.alpha})`;
       ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
     }
 

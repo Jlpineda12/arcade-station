@@ -379,7 +379,7 @@ export class Game {
     ctx.restore();
   }
 
-  // Draw 5 Pixel Hearts in warm amber/orange (#fda415 / #fc7814)
+  // Draw 5 Pixel Hearts in warm amber/orange (#f0a81c / #d9482b)
   drawPixelHearts(startX, startY, count) {
     const { ctx, palette } = this;
     const heartSpacing = 26;
@@ -410,7 +410,7 @@ export class Game {
         for (let c = 0; c < rows[r].length; c++) {
           if (rows[r][c] === 1) {
             if (!isFilled) {
-              ctx.fillStyle = '#482c52'; // Depleted heart
+              ctx.fillStyle = '#3a362e'; // Depleted heart
             } else {
               // Top half brighter amber, lower half warm orange
               ctx.fillStyle = r < 3 ? palette.heartOrangeTop : palette.heartOrangeBottom;
@@ -438,7 +438,7 @@ export class Game {
   renderControls() {
     const { ctx, palette, canvas } = this;
     drawThemedBackdrop(ctx, 'snake', this.canvas.width, this.canvas.height);
-    ctx.fillStyle = 'rgba(8, 3, 14, 0.55)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.55)';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
     ctx.textAlign = 'center';
@@ -448,10 +448,10 @@ export class Game {
     // Header
     ctx.font = '18px "Press Start 2P", monospace';
     ctx.fillStyle = palette.textAmberTop;
-    ctx.fillText('★ CONTROLS ★', cx, 65);
+    ctx.fillText('CONTROLS', cx, 65);
 
     // Box
-    ctx.fillStyle = 'rgba(25, 12, 30, 0.7)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.7)';
     ctx.fillRect(50, 95, canvas.width - 100, 230);
     ctx.strokeStyle = palette.textAmberTop;
     ctx.lineWidth = 2;
@@ -508,7 +508,7 @@ export class Game {
   renderPauseOverlay() {
     const { ctx, canvas, palette } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(40, 22, 46, 0.78)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.78)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.textAlign = 'center';
@@ -525,12 +525,12 @@ export class Game {
   renderGameOver() {
     const { ctx, canvas, palette } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(38, 20, 44, 0.88)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.88)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.textAlign = 'center';
     ctx.font = '24px "Press Start 2P", monospace';
-    ctx.fillStyle = '#ff334b';
+    ctx.fillStyle = '#d9482b';
     ctx.fillText('GAME OVER', canvas.width / 2, 170);
 
     ctx.font = '13px "Press Start 2P", monospace';
@@ -554,7 +554,7 @@ export class Game {
     ctx.save();
 
     // Top-left curved highlight
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.08)';
     ctx.lineWidth = 16;
     ctx.beginPath();
     ctx.moveTo(35, 140);
@@ -562,7 +562,7 @@ export class Game {
     ctx.stroke();
 
     // Right-side reflection
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.05)';
     ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.moveTo(canvas.width - 35, 150);

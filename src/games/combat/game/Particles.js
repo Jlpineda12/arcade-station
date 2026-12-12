@@ -6,7 +6,7 @@ export class ParticleSystem {
   }
 
   // Hit Spark on impact (bright pixel bursts)
-  spark(x, y, color = '#fda415', count = 14, speed = 5) {
+  spark(x, y, color = '#f0a81c', count = 14, speed = 5) {
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const vel = (Math.random() * 0.7 + 0.3) * speed;
@@ -32,7 +32,7 @@ export class ParticleSystem {
         vx: (Math.random() - 0.5) * 1.5,
         vy: -Math.random() * 1.2,
         size: 4,
-        color: '#8b7a9e',
+        color: '#4f86c6',
         alpha: 0.8,
         decay: 0.04
       });

@@ -68,7 +68,7 @@ export class BunkerManager {
     ctx.save();
     for (const b of this.bunkers) {
       for (const blk of b.blocks) {
-        ctx.fillStyle = blk.hp === 2 ? '#39e75f' : '#22c55e'; // Green energy bunker
+        ctx.fillStyle = blk.hp === 2 ? '#5dac81' : '#5dac81'; // Green energy bunker
         ctx.fillRect(blk.x + 1, blk.y + 1, blk.width - 2, blk.height - 2);
       }
     }

@@ -42,12 +42,12 @@ export class Game {
       y: this.stage.groundY,
       facing: 1,
       colors: {
-        gi: '#00bbf9', // Cyan Gi
-        belt: '#111827', // Black belt
-        headband: '#ff334b', // Red headband
-        hair: '#1e293b',
-        skin: '#fed7aa',
-        trim: '#00f5d4'
+        gi: '#9cbfe0', // Cyan Gi
+        belt: '#141310', // Black belt
+        headband: '#d9482b', // Red headband
+        hair: '#24211c',
+        skin: '#f5d27a',
+        trim: '#a9d3b8'
       }
     });
 
@@ -59,12 +59,12 @@ export class Game {
       facing: -1,
       isCPU: true,
       colors: {
-        gi: '#ff2a44', // Crimson Red Gi
-        belt: '#111827',
-        headband: '#fee440', // Golden yellow
-        hair: '#f59e0b',
-        skin: '#fed7aa',
-        trim: '#ff7888'
+        gi: '#d9482b', // Crimson Red Gi
+        belt: '#141310',
+        headband: '#f5d27a', // Golden yellow
+        hair: '#f0a81c',
+        skin: '#f5d27a',
+        trim: '#e8826a'
       }
     });
 
@@ -119,7 +119,7 @@ export class Game {
       } else if (this.state === GAME_STATES.FIGHTING) {
         this.handleCombatKeyDown(e);
       } else if (this.state === GAME_STATES.MATCH_OVER) {
-        if (e.code === 'Enter' || e.code === 'Space') {
+        if (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyZ') {
           this.sfx.coinInsert();
           this.startMatch();
         } else if (e.code === 'Escape') {
@@ -166,7 +166,8 @@ export class Game {
         this.selectedChoice = 'NO';
         this.sfx.menuMove();
       }
-    } else if (e.code === 'Enter' || e.code === 'Space') {
+    } else if (e.code === 'Enter' || e.code === 'Space' || e.code === 'KeyJ' || e.code === 'KeyZ') {
+      // J / Z is the A button on the touch panel: it confirms too
       if (this.selectedChoice === 'YES') {
         this.sfx.coinInsert();
         this.startMatch();
@@ -259,8 +260,8 @@ export class Game {
       y: fighter.y - 45,
       direction: fighter.facing,
       owner: fighter.id,
-      color: isP1 ? '#00f5d4' : '#ff334b',
-      glowColor: isP1 ? 'rgba(0, 245, 212, 0.6)' : 'rgba(255, 51, 75, 0.6)'
+      color: isP1 ? '#a9d3b8' : '#d9482b',
+      glowColor: isP1 ? 'rgba(169, 211, 184, 0.6)' : 'rgba(217, 72, 43, 0.6)'
     });
     this.projectiles.push(proj);
   }
@@ -372,10 +373,10 @@ export class Game {
 
         if (isBlocked) {
           this.sfx.blockClash();
-          this.particles.spark(proj.x, proj.y, '#00f5d4', 8, 3);
+          this.particles.spark(proj.x, proj.y, '#a9d3b8', 8, 3);
         } else {
           this.sfx.fireballHit();
-          this.particles.spark(proj.x, proj.y, '#fda415', 20, 6);
+          this.particles.spark(proj.x, proj.y, '#f0a81c', 20, 6);
           this.triggerScreenShake(7);
           this.hitStopFrames = 3;
           if (proj.owner === 'p1') this.score += 200;
@@ -405,7 +406,7 @@ export class Game {
 
       if (isBlocked) {
         this.sfx.blockClash();
-        this.particles.spark(hitX, hitY, '#93c5fd', 10, 4);
+        this.particles.spark(hitX, hitY, '#9cbfe0', 10, 4);
       } else {
         if (attackBox.damage > 15) {
           this.sfx.kickHit();
@@ -416,7 +417,7 @@ export class Game {
           this.triggerScreenShake(4);
           this.hitStopFrames = 2;
         }
-        this.particles.spark(hitX, hitY, '#fda415', 18, 5);
+        this.particles.spark(hitX, hitY, '#f0a81c', 18, 5);
         if (attacker.id === 'p1') this.score += attackBox.damage * 10;
       }
 
@@ -537,7 +538,7 @@ export class Game {
   renderControls() {
     const { ctx, width } = this;
     drawThemedBackdrop(ctx, 'combat', this.canvas.width, this.canvas.height);
-    ctx.fillStyle = 'rgba(8, 3, 14, 0.55)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.55)';
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.save();
     ctx.textAlign = 'center';
@@ -546,13 +547,13 @@ export class Game {
 
     // Header
     ctx.font = '18px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
-    ctx.fillText('★ HOW TO PLAY ★', cx, 55);
+    ctx.fillStyle = '#f0a81c';
+    ctx.fillText('HOW TO PLAY', cx, 55);
 
     // Box
-    ctx.fillStyle = 'rgba(25, 12, 30, 0.75)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.75)';
     ctx.fillRect(40, 75, width - 80, 265);
-    ctx.strokeStyle = '#fda415';
+    ctx.strokeStyle = '#f0a81c';
     ctx.lineWidth = 2;
     ctx.strokeRect(40, 75, width - 80, 265);
 
@@ -571,11 +572,11 @@ export class Game {
     let y = 110;
     lines.forEach(item => {
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#fda415';
+      ctx.fillStyle = '#f0a81c';
       ctx.fillText(item.k, 60, y);
 
       ctx.textAlign = 'right';
-      ctx.fillStyle = '#fff5ea';
+      ctx.fillStyle = '#efeae0';
       ctx.fillText(item.d, width - 60, y);
       y += 28;
     });
@@ -583,7 +584,7 @@ export class Game {
     // Return prompt
     ctx.textAlign = 'center';
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [ENTER] OR [ESC] TO RETURN', cx, 375);
 
     ctx.restore();
@@ -599,32 +600,32 @@ export class Game {
     const barY = 28;
 
     // Background bar
-    ctx.fillStyle = '#1e1024';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(35, barY, barW, barH);
-    ctx.strokeStyle = '#fda415';
+    ctx.strokeStyle = '#f0a81c';
     ctx.lineWidth = 2;
     ctx.strokeRect(35, barY, barW, barH);
 
     // Fill bar
     const p1Fill = Math.max(0, (this.p1.hp / this.p1.maxHp) * (barW - 4));
-    ctx.fillStyle = this.p1.hp > 25 ? '#00f5d4' : '#ff334b';
+    ctx.fillStyle = this.p1.hp > 25 ? '#a9d3b8' : '#d9482b';
     ctx.fillRect(37 + (barW - 4 - p1Fill), barY + 2, p1Fill, barH - 4);
 
     // Name P1
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.textAlign = 'left';
     ctx.fillText(this.p1.name, 35, barY + 30);
 
     // 2. Health Bar P2 (Right)
     const p2BarX = this.width - 35 - barW;
-    ctx.fillStyle = '#1e1024';
+    ctx.fillStyle = '#141310';
     ctx.fillRect(p2BarX, barY, barW, barH);
-    ctx.strokeStyle = '#fda415';
+    ctx.strokeStyle = '#f0a81c';
     ctx.strokeRect(p2BarX, barY, barW, barH);
 
     const p2Fill = Math.max(0, (this.p2.hp / this.p2.maxHp) * (barW - 4));
-    ctx.fillStyle = this.p2.hp > 25 ? '#ff2a44' : '#ef4444';
+    ctx.fillStyle = this.p2.hp > 25 ? '#d9482b' : '#d9482b';
     ctx.fillRect(p2BarX + 2, barY + 2, p2Fill, barH - 4);
 
     ctx.textAlign = 'right';
@@ -633,18 +634,18 @@ export class Game {
     // 3. Round Timer Clock in the Center
     ctx.textAlign = 'center';
     ctx.font = '20px "Press Start 2P", monospace';
-    ctx.fillStyle = this.roundTime <= 10 ? '#ff334b' : '#fda415';
+    ctx.fillStyle = this.roundTime <= 10 ? '#d9482b' : '#f0a81c';
     ctx.fillText(this.roundTime.toString().padStart(2, '0'), this.width / 2, barY + 16);
 
     // 4. Round Win Markers (Golden Badges)
     // P1 wins
     for (let i = 0; i < 2; i++) {
-      ctx.fillStyle = i < this.p1Wins ? '#fda415' : '#3c2547';
+      ctx.fillStyle = i < this.p1Wins ? '#f0a81c' : '#24211c';
       ctx.fillRect(35 + i * 16, barY + 38, 10, 10);
     }
     // P2 wins
     for (let i = 0; i < 2; i++) {
-      ctx.fillStyle = i < this.p2Wins ? '#fda415' : '#3c2547';
+      ctx.fillStyle = i < this.p2Wins ? '#f0a81c' : '#24211c';
       ctx.fillRect(this.width - 35 - 10 - i * 16, barY + 38, 10, 10);
     }
 
@@ -658,10 +659,10 @@ export class Game {
     ctx.font = '28px "Press Start 2P", monospace';
 
     // Drop shadow
-    ctx.fillStyle = '#7d3309';
+    ctx.fillStyle = '#9c6b12';
     ctx.fillText(this.bannerText, this.width / 2, this.height / 2 + 3);
 
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText(this.bannerText, this.width / 2, this.height / 2);
 
     ctx.restore();
@@ -670,16 +671,16 @@ export class Game {
   renderPauseOverlay() {
     const { ctx } = this;
     ctx.save();
-    ctx.fillStyle = 'rgba(35, 18, 45, 0.8)';
+    ctx.fillStyle = 'rgba(20, 19, 16, 0.8)';
     ctx.fillRect(0, 0, this.width, this.height);
 
     ctx.textAlign = 'center';
     ctx.font = '22px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fda415';
+    ctx.fillStyle = '#f0a81c';
     ctx.fillText('PAUSED', this.width / 2, this.height / 2);
 
     ctx.font = '10px "Press Start 2P", monospace';
-    ctx.fillStyle = '#fff5ea';
+    ctx.fillStyle = '#efeae0';
     ctx.fillText('PRESS [P] OR [ESC] TO RESUME', this.width / 2, this.height / 2 + 36);
     ctx.restore();
   }
@@ -702,7 +703,7 @@ export class Game {
       for (let r = 0; r < rows.length; r++) {
         for (let c = 0; c < rows[r].length; c++) {
           if (rows[r][c] === 1) {
-            ctx.fillStyle = r < 3 ? '#fda415' : '#fc7814';
+            ctx.fillStyle = r < 3 ? '#f0a81c' : '#d9482b';
             ctx.fillRect(hx + (c * px), startY + (r * px), px, px);
           }
         }
@@ -714,14 +715,14 @@ export class Game {
   drawGlassReflections() {
     const { ctx } = this;
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.08)';
     ctx.lineWidth = 16;
     ctx.beginPath();
     ctx.moveTo(35, 140);
     ctx.quadraticCurveTo(38, 60, 120, 36);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.strokeStyle = 'rgba(239, 234, 224, 0.05)';
     ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.moveTo(this.width - 35, 150);
